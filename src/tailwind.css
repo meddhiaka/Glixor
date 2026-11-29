@@ -384,3 +384,35 @@
 .dark .skel-hazard {
   background-color: theme('colors.brand.alert / 0.22');
 }
+
+/* Radio selection glitch — one-shot, played on the newly selected / deselected option */
+@keyframes radioGlitchIn {
+  0% { transform: scale(0) skewX(30deg); opacity: 0; filter: drop-shadow(-4px 0 0 theme('colors.brand.secondary')) drop-shadow(4px 0 0 theme('colors.brand.primary')); }
+  25% { transform: scale(1.7, 0.5) translate(-3px, 1px); opacity: 1; }
+  45% { transform: scale(0.6, 1.4) translate(3px, -1px) skewX(-15deg); filter: drop-shadow(3px 0 0 theme('colors.brand.secondary')) drop-shadow(-3px 0 0 theme('colors.brand.primary')); }
+  70% { transform: scale(1.2) translate(-1px, 0); }
+  100% { transform: scale(1) translate(0, 0); opacity: 1; filter: none; }
+}
+
+@keyframes radioGlitchOut {
+  0% { transform: scale(1); opacity: 1; }
+  35% { transform: scale(1.5, 0.4) translate(4px, 0) skewX(-20deg); opacity: 0.8; filter: drop-shadow(3px 0 0 theme('colors.brand.secondary')) drop-shadow(-3px 0 0 theme('colors.brand.primary')); }
+  70% { transform: scale(0.5, 1.4) translate(-4px, 0); opacity: 0.4; }
+  100% { transform: scale(0); opacity: 0; filter: none; }
+}
+
+@keyframes radioSliceAlt {
+  0% { opacity: 0.85; clip-path: inset(70% 0 5% 0); transform: translate(4px, -1px); }
+  25% { opacity: 0.7; clip-path: inset(5% 0 70% 0); transform: translate(-4px, 1px); }
+  50% { opacity: 0.6; clip-path: inset(55% 0 15% 0); transform: translate(3px, 0); }
+  75% { opacity: 0.4; clip-path: inset(25% 0 45% 0); transform: translate(-2px, -1px); }
+  100% { opacity: 0; clip-path: inset(0 0 0 0); transform: translate(0, 0); }
+}
+
+@keyframes radioSlice {
+  0% { opacity: 0.85; clip-path: inset(10% 0 60% 0); transform: translate(-4px, 1px); }
+  25% { opacity: 0.7; clip-path: inset(65% 0 10% 0); transform: translate(4px, -1px); }
+  50% { opacity: 0.6; clip-path: inset(30% 0 40% 0); transform: translate(-3px, 0); }
+  75% { opacity: 0.4; clip-path: inset(50% 0 20% 0); transform: translate(2px, 1px); }
+  100% { opacity: 0; clip-path: inset(0 0 0 0); transform: translate(0, 0); }
+}
