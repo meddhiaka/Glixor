@@ -1,20 +1,22 @@
 <div align="center">
 
-<img alt="5efe7a4c-4118-4963-b560-8f59bf0d2200" src="https://github.com/user-attachments/assets/3885ac77-70b7-4baf-b749-83fe3bb486de" alt="Glixor logo" width="120"/>
+<img src="https://github.com/user-attachments/assets/3885ac77-70b7-4baf-b749-83fe3bb486de" alt="Glixor logo" width="120"/>
 
 # Glixor
 
 A neo-brutalist, glitch-driven UI component library and design system — built with React, TypeScript, and Storybook.
 
-<img alt="a1a40ab8-3435-441d-9ce6-0dbbee0f35e1" src="https://github.com/user-attachments/assets/b649440d-3345-4952-8265-2594eec3dcb4" alt="Glixor preview" width="100%" />
+<img src="https://github.com/user-attachments/assets/b649440d-3345-4952-8265-2594eec3dcb4" alt="Glixor component preview" width="100%" />
 
 
+[![npm version](https://img.shields.io/npm/v/@meddhiaka/glixor?logo=npm&color=d90510)](https://www.npmjs.com/package/@meddhiaka/glixor)
+[![npm downloads](https://img.shields.io/npm/dm/@meddhiaka/glixor?color=3e9aca)](https://www.npmjs.com/package/@meddhiaka/glixor)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Storybook](https://img.shields.io/badge/Storybook-10-FF4785?logo=storybook&logoColor=white)](https://storybook.js.org)
-[![License](https://img.shields.io/badge/license-Apache_2.0-blue.svg)](./LICENSE)
+[![License](https://img.shields.io/badge/license-Apache_2.0-blue.svg)](https://github.com/meddhiaka/Glixor/blob/main/LICENSE)
 
 Built by **Dhia Kassab** — developer, 🇹🇳 Tunisian vibes
 [LinkedIn](https://linkedin.com/in/meddhiaka) · [mohameddhiakb@gmail.com](mailto:mohameddhiakb@gmail.com)
@@ -26,6 +28,42 @@ Built by **Dhia Kassab** — developer, 🇹🇳 Tunisian vibes
 ## Overview
 
 Glixor is a component library built around a distinctive "cyber HUD" aesthetic — hard geometric cuts, chromatic-aberration glitch effects, and a shared dual-theme (light/dark) token system. Every component draws from the same foundations: semantic color tokens, animation keyframes, and a reusable `.cyber-fx` glitch engine that any interactive component can opt into.
+
+## Using the package
+
+```bash
+npm install @meddhiaka/glixor react react-dom
+```
+
+Glixor needs [Tailwind CSS 3](https://tailwindcss.com) in your app. Three one-time steps:
+
+**1. Add the preset and let Tailwind scan the package** (`tailwind.config.js`)
+
+```js
+module.exports = {
+  presets: [require('@meddhiaka/glixor/tailwind-preset')],
+  content: [
+    './src/**/*.{js,jsx,ts,tsx}',
+    './node_modules/@meddhiaka/glixor/dist-lib/**/*.js',
+  ],
+}
+```
+
+**2. Import the styles once** (the glitch engine, keyframes, chamfers and surface patterns)
+
+```ts
+import '@meddhiaka/glixor/styles.css'
+```
+
+**3. Use the components**
+
+```tsx
+import { Button, Badge, Progress } from '@meddhiaka/glixor'
+
+<Button variant="primary">Execute</Button>
+```
+
+Dark mode is class-based: add `class="dark"` to an ancestor (usually `<html>`). Inter is the default sans font — load it yourself if you want it.
 
 ## Tech stack
 
@@ -78,42 +116,6 @@ npm run storybook
 
 Storybook runs at `http://localhost:6006`.
 
-## Using the package
-
-```bash
-npm install @meddhiaka/glixor react react-dom
-```
-
-Glixor needs [Tailwind CSS 3](https://tailwindcss.com) in your app. Three one-time steps:
-
-**1. Add the preset and let Tailwind scan the package** (`tailwind.config.js`)
-
-```js
-module.exports = {
-  presets: [require('@meddhiaka/glixor/tailwind-preset')],
-  content: [
-    './src/**/*.{js,jsx,ts,tsx}',
-    './node_modules/@meddhiaka/glixor/dist-lib/**/*.js',
-  ],
-}
-```
-
-**2. Import the styles once** (the glitch engine, keyframes, chamfers and surface patterns)
-
-```ts
-import '@meddhiaka/glixor/styles.css'
-```
-
-**3. Use the components**
-
-```tsx
-import { Button, Badge, Progress } from '@meddhiaka/glixor'
-
-<Button variant="primary">Execute</Button>
-```
-
-Dark mode is class-based: add `class="dark"` to an ancestor (usually `<html>`). Inter is the default sans font — load it yourself if you want it.
-
 ## Publishing (maintainers)
 
 ```bash
@@ -137,4 +139,4 @@ Bump `version` in `package.json` for every release — npm never allows re-publi
 
 ## License
 
-Apache 2.0 — see [LICENSE](./LICENSE).
+Apache 2.0 — see [LICENSE](https://github.com/meddhiaka/Glixor/blob/main/LICENSE).
