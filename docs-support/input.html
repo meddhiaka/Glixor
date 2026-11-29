@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Glitch Inputs — Common Design System</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            brand: {
+              primary: '#00f0ff',       /* Electric Cyan */
+              secondary: '#ff007f',     /* Electric Magenta */
+              alert: '#ff003c',         /* Neon Crimson */
+              dark: '#0a0b10',          /* Clean Deep Canvas */
+              darkInput: '#12141e',
+              light: '#ffffff',         /* Clean White Canvas */
+              lightInput: '#ffffff',
+            }
+          },
+          animation: {
+            'glitch-jitter': 'glitchJitter 0.25s infinite linear',
+            'glitch-stretch': 'glitchStretch 2s infinite ease-in-out alternate',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================
+       COMMON GLITCH SYSTEM (SHARED ACROSS ALL INPUTS)
+       ========================================================== */
+
+    /* 1. Jitter Displacement Keyframes */
+    @keyframes glitchJitter {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-3px, 1.5px); }
+      50% { transform: translate(3px, -1.5px); }
+      75% { transform: translate(-2px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* 2. Stretchy Overshoot Keyframes */
+    @keyframes glitchStretch {
+      0% { transform: scaleX(1) translateX(0); }
+      50% { transform: scaleX(1.35) translateX(-6px); }
+      100% { transform: scaleX(1) translateX(0); }
+    }
+
+    /* 3. Reusable Common Glitch Box Wrapper */
+    .cyber-input-box {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    /* Common Top Stretchy Cyan Overshoot Bar */
+    .cyber-bar-top {
+      position: absolute;
+      top: -2px;
+      right: 1.5rem;
+      height: 2px;
+      width: 3.5rem;
+      background-color: #00f0ff;
+      pointer-events: none;
+      z-index: 20;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .group:hover .cyber-bar-top,
+    .group:focus-within .cyber-bar-top {
+      width: 7.5rem;
+      animation: glitchStretch 1.4s infinite ease-in-out;
+    }
+
+    /* Common Bottom Stretchy Magenta Overshoot Bar */
+    .cyber-bar-bottom {
+      position: absolute;
+      bottom: -2px;
+      left: 1.5rem;
+      height: 2.5px;
+      width: 4rem;
+      background-color: #ff007f;
+      pointer-events: none;
+      z-index: 20;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .group:hover .cyber-bar-bottom,
+    .group:focus-within .cyber-bar-bottom {
+      width: 8.5rem;
+      animation: glitchStretch 1.8s infinite ease-in-out reverse;
+    }
+
+    /* Common Floating Side Glitch Pips */
+    .cyber-pip-left {
+      position: absolute;
+      top: 50%;
+      left: -5px;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 10px;
+      background-color: #ff007f;
+      pointer-events: none;
+      z-index: 20;
+      transition: transform 0.2s ease;
+    }
+    .group:hover .cyber-pip-left,
+    .group:focus-within .cyber-pip-left {
+      transform: translateY(-50%) scaleY(1.5);
+    }
+
+    .cyber-pip-right {
+      position: absolute;
+      top: 30%;
+      right: -5px;
+      width: 4px;
+      height: 8px;
+      background-color: #00f0ff;
+      pointer-events: none;
+      z-index: 20;
+      transition: transform 0.2s ease;
+    }
+    .group:hover .cyber-pip-right,
+    .group:focus-within .cyber-pip-right {
+      transform: scaleY(1.6);
+    }
+
+    /* Common RGB Chromatic Aberration Layers */
+    .chromatic-cyan {
+      position: absolute;
+      inset: 0;
+      border: 2px solid #00f0ff;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-2px, 1px);
+      z-index: 0;
+    }
+    .chromatic-magenta {
+      position: absolute;
+      inset: 0;
+      border: 2px solid #ff007f;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(2px, -1px);
+      z-index: 0;
+    }
+    .group:focus-within .chromatic-cyan {
+      opacity: 0.85;
+      animation: glitchJitter 0.25s infinite linear;
+    }
+    .group:focus-within .chromatic-magenta {
+      opacity: 0.85;
+      animation: glitchJitter 0.25s infinite linear reverse;
+    }
+  </style>
+</head>
+
+<body class="bg-brand-light dark:bg-brand-dark text-slate-900 dark:text-white font-mono antialiased p-6 sm:p-12 max-w-3xl mx-auto space-y-12 transition-colors duration-200">
+
+  <!-- ==============================================================
+       CLEAN HEADER & THEME SWITCHER
+       ============================================================== -->
+  <header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+    <div>
+      <h1 class="text-xl font-black uppercase tracking-widest flex items-center gap-2">
+        <span class="w-2.5 h-2.5 bg-brand-primary inline-block"></span>
+        CYBER_INPUTS // COMMON_SYSTEM
+      </h1>
+      <p class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider mt-0.5">
+        Shared broken borders • Uniform stretchy effects
+      </p>
+    </div>
+
+    <!-- Mode Toggle Switcher -->
+    <button id="themeToggle" class="px-3.5 py-1.5 border-2 border-slate-900 dark:border-white text-xs font-black uppercase tracking-wider hover:border-brand-primary hover:text-brand-primary transition-all">
+      <span class="dark:hidden">☀️ LIGHT MODE</span>
+      <span class="hidden dark:inline text-brand-primary">🌙 DARK MODE</span>
+    </button>
+  </header>
+
+
+  <!-- ==============================================================
+       01. STANDARD INPUT (BASE COMMON FRAME)
+       ============================================================== -->
+  <section class="space-y-2">
+    <h2 class="text-xs font-black uppercase tracking-widest text-brand-secondary border-l-2 border-brand-secondary pl-2">
+      01. Standard Input
+    </h2>
+
+    <div class="cyber-input-box group">
+      <!-- Common Glitch FX: Stretchy bars + Side pips + RGB layers -->
+      <span class="cyber-bar-top"></span>
+      <span class="cyber-bar-bottom"></span>
+      <span class="cyber-pip-left"></span>
+      <span class="cyber-pip-right"></span>
+      <div class="chromatic-cyan"></div>
+      <div class="chromatic-magenta"></div>
+
+      <!-- Main Input Container -->
+      <div class="relative z-10 border-2 border-slate-900 dark:border-white group-focus-within:border-brand-primary bg-white dark:bg-brand-darkInput transition-colors">
+        <input 
+          type="email" 
+          placeholder="Enter your email" 
+          class="w-full px-4 py-2.5 bg-transparent text-sm font-bold text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none tracking-wider"
+        />
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       02. STYLE VARIANTS (SUBTLE, OUTLINE, FLUSHED)
+       ============================================================== -->
+  <section class="space-y-4">
+    <h2 class="text-xs font-black uppercase tracking-widest text-brand-primary border-l-2 border-brand-primary pl-2">
+      02. Style Variants (Subtle, Outline, Flushed)
+    </h2>
+
+    <!-- 1. Subtle (Common FX + Filled Surface) -->
+    <div class="cyber-input-box group">
+      <span class="cyber-bar-top"></span>
+      <span class="cyber-bar-bottom"></span>
+      <span class="cyber-pip-left"></span>
+      <span class="cyber-pip-right"></span>
+      <div class="chromatic-cyan"></div>
+      <div class="chromatic-magenta"></div>
+
+      <div class="relative z-10 border-2 border-transparent group-focus-within:border-brand-primary bg-slate-100 dark:bg-slate-800/80 transition-colors">
+        <input 
+          type="text" 
+          placeholder="Subtle" 
+          class="w-full px-4 py-2.5 bg-transparent text-sm font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none tracking-wider"
+        />
+      </div>
+    </div>
+
+    <!-- 2. Outline (Common FX + High-Contrast Border) -->
+    <div class="cyber-input-box group">
+      <span class="cyber-bar-top"></span>
+      <span class="cyber-bar-bottom"></span>
+      <span class="cyber-pip-left"></span>
+      <span class="cyber-pip-right"></span>
+      <div class="chromatic-cyan"></div>
+      <div class="chromatic-magenta"></div>
+
+      <div class="relative z-10 border-2 border-slate-900 dark:border-white group-focus-within:border-brand-primary bg-transparent transition-colors">
+        <input 
+          type="text" 
+          placeholder="Outline" 
+          class="w-full px-4 py-2.5 bg-transparent text-sm font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none tracking-wider"
+        />
+      </div>
+    </div>
+
+    <!-- 3. Flushed (Common FX + Bottom Baseline Only) -->
+    <div class="cyber-input-box group pt-1">
+      <span class="cyber-bar-top"></span>
+      <span class="cyber-bar-bottom"></span>
+      <span class="cyber-pip-left"></span>
+      <span class="cyber-pip-right"></span>
+
+      <div class="relative z-10 border-b-2 border-slate-900 dark:border-white group-focus-within:border-brand-primary bg-transparent transition-colors">
+        <input 
+          type="text" 
+          placeholder="Flushed" 
+          class="w-full px-0 py-2.5 bg-transparent text-sm font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none tracking-wider"
+        />
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       03. SIZING HIERARCHY (XS, SM, MD, LG)
+       ============================================================== -->
+  <section class="space-y-3">
+    <h2 class="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white border-l-2 border-slate-900 dark:border-white pl-2">
+      03. Sizing Hierarchy (XS, SM, MD, LG)
+    </h2>
+
+    <div class="space-y-3">
+      <!-- XS -->
+      <div class="cyber-input-box group">
+        <span class="cyber-bar-top !right-4 !w-8"></span>
+        <span class="cyber-bar-bottom !left-4 !w-10"></span>
+        <div class="chromatic-cyan"></div>
+        <div class="chromatic-magenta"></div>
+
+        <div class="relative z-10 border-2 border-slate-900 dark:border-white group-focus-within:border-brand-primary bg-white dark:bg-brand-darkInput transition-colors">
+          <input type="text" placeholder="size (xs)" class="w-full px-2.5 py-1 bg-transparent text-xs font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- SM -->
+      <div class="cyber-input-box group">
+        <span class="cyber-bar-top !right-5 !w-10"></span>
+        <span class="cyber-bar-bottom !left-5 !w-12"></span>
+        <div class="chromatic-cyan"></div>
+        <div class="chromatic-magenta"></div>
+
+        <div class="relative z-10 border-2 border-slate-900 dark:border-white group-focus-within:border-brand-primary bg-white dark:bg-brand-darkInput transition-colors">
+          <input type="text" placeholder="size (sm)" class="w-full px-3 py-1.5 bg-transparent text-xs font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- MD -->
+      <div class="cyber-input-box group">
+        <span class="cyber-bar-top"></span>
+        <span class="cyber-bar-bottom"></span>
+        <span class="cyber-pip-left"></span>
+        <span class="cyber-pip-right"></span>
+        <div class="chromatic-cyan"></div>
+        <div class="chromatic-magenta"></div>
+
+        <div class="relative z-10 border-2 border-slate-900 dark:border-white group-focus-within:border-brand-primary bg-white dark:bg-brand-darkInput transition-colors">
+          <input type="text" placeholder="size (md)" class="w-full px-4 py-2.5 bg-transparent text-sm font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- LG -->
+      <div class="cyber-input-box group">
+        <span class="cyber-bar-top !w-20"></span>
+        <span class="cyber-bar-bottom !w-24"></span>
+        <span class="cyber-pip-left"></span>
+        <span class="cyber-pip-right"></span>
+        <div class="chromatic-cyan"></div>
+        <div class="chromatic-magenta"></div>
+
+        <div class="relative z-10 border-2 border-slate-900 dark:border-white group-focus-within:border-brand-primary bg-white dark:bg-brand-darkInput transition-colors">
+          <input type="text" placeholder="size (lg)" class="w-full px-4 py-3.5 bg-transparent text-base font-black text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       04. VALIDATION / ERROR STATE
+       ============================================================== -->
+  <section class="space-y-2">
+    <h2 class="text-xs font-black uppercase tracking-widest text-brand-alert border-l-2 border-brand-alert pl-2">
+      04. Validation & Error State
+    </h2>
+
+    <div class="space-y-1.5">
+      <label class="block text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white flex items-center justify-between">
+        <span>Email</span>
+        <span class="text-[9px] text-brand-alert font-mono font-bold">// REQUIRED</span>
+      </label>
+
+      <!-- Common FX with Alert Accents -->
+      <div class="cyber-input-box group">
+        <span class="cyber-bar-top !bg-brand-alert !w-20"></span>
+        <span class="cyber-bar-bottom !bg-brand-secondary !w-24"></span>
+        <span class="cyber-pip-left !bg-brand-alert"></span>
+        <span class="cyber-pip-right !bg-brand-secondary"></span>
+        
+        <!-- Persistent Alert Chromatic Shift -->
+        <div class="chromatic-cyan !border-brand-alert !opacity-40 animate-glitch-jitter"></div>
+        <div class="chromatic-magenta !border-brand-secondary !opacity-40 animate-glitch-jitter"></div>
+
+        <div class="relative z-10 border-2 border-brand-alert bg-red-500/10 shadow-[0_0_10px_rgba(255,0,60,0.2)]">
+          <input 
+            type="email" 
+            placeholder="Enter your email" 
+            class="w-full px-4 py-2.5 bg-transparent text-sm font-bold text-brand-alert placeholder-red-400 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <p class="text-xs font-black text-brand-alert uppercase tracking-wider flex items-center gap-1.5">
+        <span class="px-1 bg-brand-alert text-white text-[9px]">ERR</span>
+        <span>This field is required</span>
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       05. SEARCH ADORNMENT (⌘K SHORTCUT)
+       ============================================================== -->
+  <section class="space-y-2">
+    <h2 class="text-xs font-black uppercase tracking-widest text-brand-primary border-l-2 border-brand-primary pl-2">
+      05. Search Reticle with ⌘K Badge
+    </h2>
+
+    <div class="cyber-input-box group">
+      <span class="cyber-bar-top"></span>
+      <span class="cyber-bar-bottom"></span>
+      <span class="cyber-pip-left"></span>
+      <span class="cyber-pip-right"></span>
+      <div class="chromatic-cyan"></div>
+      <div class="chromatic-magenta"></div>
+
+      <div class="relative z-10 flex items-center border-2 border-slate-900 dark:border-white group-focus-within:border-brand-primary bg-white dark:bg-brand-darkInput transition-colors">
+        <!-- Search Icon -->
+        <div class="pl-3.5 pr-2 text-slate-900 dark:text-brand-primary flex items-center">
+          <svg class="w-4 h-4 group-focus-within:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <!-- Input -->
+        <input 
+          type="text" 
+          placeholder="Search contacts" 
+          class="w-full py-2.5 bg-transparent text-sm font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none tracking-wider"
+        />
+
+        <!-- ⌘K Key Badge -->
+        <div class="pr-3">
+          <kbd class="px-2 py-1 bg-slate-900 text-brand-primary dark:bg-brand-dark dark:text-brand-primary border border-brand-primary text-[10px] font-black tracking-widest">
+            ⌘K
+          </kbd>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       06. GROUPED CREDIT CARD (SEGMENTED HUD GRID)
+       ============================================================== -->
+  <section class="space-y-2">
+    <h2 class="text-xs font-black uppercase tracking-widest text-brand-secondary border-l-2 border-brand-secondary pl-2">
+      06. Grouped Segmented Input (Card & Split CVC)
+    </h2>
+
+    <div class="cyber-input-box group">
+      <span class="cyber-bar-top"></span>
+      <span class="cyber-bar-bottom"></span>
+      <span class="cyber-pip-left"></span>
+      <span class="cyber-pip-right"></span>
+      <div class="chromatic-cyan"></div>
+      <div class="chromatic-magenta"></div>
+
+      <!-- Segmented Container Box -->
+      <div class="relative z-10 border-2 border-slate-900 dark:border-white group-focus-within:border-brand-primary bg-white dark:bg-brand-darkInput transition-colors">
+        
+        <!-- Row 1: Card Number -->
+        <div class="flex items-center border-b-2 border-slate-900 dark:border-white">
+          <input 
+            type="text" 
+            placeholder="Card number" 
+            class="w-full px-4 py-2.5 bg-transparent text-sm font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none tracking-wider"
+          />
+          <div class="pr-4 text-brand-primary dark:text-brand-secondary">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="2" y="5" width="20" height="14" stroke-width="2"/>
+              <line x1="2" y1="10" x2="22" y2="10" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Row 2: MM/YY + CVC Split -->
+        <div class="flex items-center divide-x-2 divide-slate-900 dark:divide-white">
+          <div class="w-1/2">
+            <input 
+              type="text" 
+              placeholder="MM/YY" 
+              class="w-full px-4 py-2.5 bg-transparent text-sm font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none tracking-wider"
+            />
+          </div>
+          <div class="w-1/2 relative">
+            <input 
+              type="text" 
+              placeholder="CVC" 
+              class="w-full px-4 py-2.5 bg-transparent text-sm font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none tracking-wider"
+            />
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[9px] text-brand-primary font-bold">[3_DIG]</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       LIGHT / DARK THEME TOGGLE SCRIPT
+       ============================================================== -->
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    const htmlTag = document.documentElement;
+
+    themeBtn.addEventListener('click', () => {
+      if (htmlTag.classList.contains('dark')) {
+        htmlTag.classList.remove('dark');
+        htmlTag.classList.add('light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        htmlTag.classList.remove('light');
+        htmlTag.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlTag.classList.remove('light');
+      htmlTag.classList.add('dark');
+    }
+  </script>
+
+</body>
+</html>

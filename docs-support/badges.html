@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Glitch Badges — Common Design System</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#00f0ff',       /* Electric Cyan */
+              secondary: '#ff007f',     /* Electric Magenta */
+              alert: '#ff003c',         /* Neon Crimson */
+              success: '#00e676',       /* Neon Green */
+              warning: '#ffea00',       /* Neon Yellow */
+              dark: '#0a0b10',          /* Clean Canvas Dark */
+              darkSurface: '#12141e',
+              light: '#ffffff',         /* Clean Canvas Light */
+              lightSurface: '#ffffff',
+            }
+          },
+          animation: {
+            'glitch-jitter': 'glitchJitter 0.25s infinite linear',
+            'glitch-stretch': 'glitchStretch 2s infinite ease-in-out alternate',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================
+       1. STATIC TEXT GLITCH (AS SEEN IN REFERENCE IMAGE)
+       ========================================================== */
+    /* Recreates the static chromatic aberration split on text edges */
+    .text-glitch-static {
+      text-shadow: -1.2px 0 0 rgba(0, 240, 255, 0.7), 1.2px 0 0 rgba(255, 0, 127, 0.7);
+    }
+    .dark .text-glitch-static {
+      text-shadow: -1.2px 0 0 rgba(0, 240, 255, 0.9), 1.2px 0 0 rgba(255, 0, 127, 0.9);
+    }
+
+    /* ==========================================================
+       2. UNIVERSAL GLITCH SYSTEM (BORDERS & STRETCH FX)
+       ========================================================== */
+    @keyframes glitchJitter {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    @keyframes glitchStretch {
+      0% { transform: scaleX(1) translateX(0); }
+      50% { transform: scaleX(1.35) translateX(-4px); }
+      100% { transform: scaleX(1) translateX(0); }
+    }
+
+    /* Universal Wrapper */
+    .cyber-fx {
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Overshoot Bars (Scaled down for Badges) */
+    .cyber-bar-top {
+      position: absolute; top: -2px; right: 0.5rem; height: 2px; width: 1.5rem;
+      background-color: #00f0ff; pointer-events: none; z-index: 20; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .cyber-fx:hover > .cyber-bar-top { width: 3rem; animation: glitchStretch 1.4s infinite ease-in-out; }
+
+    .cyber-bar-bottom {
+      position: absolute; bottom: -2px; left: 0.5rem; height: 2px; width: 2rem;
+      background-color: #ff007f; pointer-events: none; z-index: 20; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .cyber-fx:hover > .cyber-bar-bottom { width: 3.5rem; animation: glitchStretch 1.8s infinite ease-in-out reverse; }
+
+    /* Floating Side Glitch Pips */
+    .cyber-pip-left {
+      position: absolute; top: 50%; left: -3px; transform: translateY(-50%); width: 3px; height: 8px;
+      background-color: #ff007f; pointer-events: none; z-index: 20; transition: transform 0.2s ease;
+    }
+    .cyber-fx:hover > .cyber-pip-left { transform: translateY(-50%) scaleY(1.5); }
+
+    .cyber-pip-right {
+      position: absolute; top: 30%; right: -3px; width: 3px; height: 6px;
+      background-color: #00f0ff; pointer-events: none; z-index: 20; transition: transform 0.2s ease;
+    }
+    .cyber-fx:hover > .cyber-pip-right { transform: scaleY(1.6); }
+
+    /* RGB Chromatic Aberration Layers */
+    .chromatic-cyan {
+      position: absolute; inset: 0; border: 1.5px solid #00f0ff; pointer-events: none; opacity: 0; transform: translate(-1.5px, 1px); z-index: 0; border-radius: inherit;
+    }
+    .chromatic-magenta {
+      position: absolute; inset: 0; border: 1.5px solid #ff007f; pointer-events: none; opacity: 0; transform: translate(1.5px, -1px); z-index: 0; border-radius: inherit;
+    }
+    .cyber-fx:hover > .chromatic-cyan { opacity: 0.85; animation: glitchJitter 0.25s infinite linear; }
+    .cyber-fx:hover > .chromatic-magenta { opacity: 0.85; animation: glitchJitter 0.25s infinite linear reverse; }
+  </style>
+</head>
+
+<body class="bg-brand-light dark:bg-brand-dark text-slate-900 dark:text-white font-sans antialiased p-6 sm:p-12 max-w-4xl mx-auto space-y-16 transition-colors duration-200">
+
+  <!-- ==============================================================
+       HEADER & THEME SWITCHER
+       ============================================================== -->
+  <header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 font-mono">
+    <div>
+      <h1 class="text-xl font-black uppercase tracking-widest flex items-center gap-2">
+        <span class="w-2.5 h-2.5 bg-brand-primary inline-block"></span>
+        CYBER_BADGES
+      </h1>
+      <p class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider mt-0.5">
+        Static text shifts • Glitch hover borders • Status pips
+      </p>
+    </div>
+
+    <button id="themeToggle" class="px-3.5 py-1.5 border-2 border-slate-900 dark:border-white text-xs font-black uppercase tracking-wider hover:border-brand-primary hover:text-brand-primary transition-all">
+      <span class="dark:hidden">☀️ LIGHT MODE</span>
+      <span class="hidden dark:inline text-brand-primary">🌙 DARK MODE</span>
+    </button>
+  </header>
+
+
+  <!-- ==============================================================
+       01. STATUS BADGES (PIXEL PERFECT REFERENCE CLONE)
+       ============================================================== -->
+  <section class="space-y-4">
+    <div class="border-l-2 border-brand-primary pl-2">
+      <h2 class="text-xs font-mono font-black uppercase tracking-widest text-brand-primary">
+        01. Status Indicators (Static Text Aberration)
+      </h2>
+      <p class="text-[10px] font-mono text-slate-500 mt-1 uppercase">Cloned directly from provided reference</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4">
+
+      <!-- REFERENCE CLONE: "Active" -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-white dark:bg-brand-darkSurface border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-brand-success"></span>
+        <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 text-glitch-static tracking-wide">
+          Active
+        </span>
+      </div>
+
+      <!-- VARIANT: "Offline" -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-white dark:bg-brand-darkSurface border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm opacity-80">
+        <span class="w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-500"></span>
+        <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 text-glitch-static tracking-wide">
+          Offline
+        </span>
+      </div>
+
+      <!-- VARIANT: "Alert" -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-white dark:bg-brand-darkSurface border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-brand-alert animate-pulse"></span>
+        <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 text-glitch-static tracking-wide">
+          Alert
+        </span>
+      </div>
+      
+      <!-- VARIANT: "Warning" -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-white dark:bg-brand-darkSurface border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-brand-warning"></span>
+        <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 text-glitch-static tracking-wide">
+          Warning
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       02. CYBER-FX OUTLINE BADGES (ANIMATED BORDERS ON HOVER)
+       ============================================================== -->
+  <section class="space-y-4">
+    <div class="border-l-2 border-brand-secondary pl-2">
+      <h2 class="text-xs font-mono font-black uppercase tracking-widest text-brand-secondary">
+        02. Cyber-FX Outline Badges
+      </h2>
+      <p class="text-[10px] font-mono text-slate-500 mt-1 uppercase">Hover to trigger stretchy borders and RGB shift</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-5 pt-2">
+
+      <!-- CYBER BADGE: Default -->
+      <div class="cyber-fx rounded-md cursor-default">
+        <span class="cyber-bar-top"></span><span class="cyber-bar-bottom"></span>
+        <span class="cyber-pip-left"></span><span class="cyber-pip-right"></span>
+        <div class="chromatic-cyan"></div><div class="chromatic-magenta"></div>
+
+        <div class="relative z-10 px-3 py-1 bg-white dark:bg-brand-dark border-2 border-slate-900 dark:border-white rounded-md transition-colors font-mono">
+          <span class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-widest">
+            Default
+          </span>
+        </div>
+      </div>
+
+      <!-- CYBER BADGE: Primary -->
+      <div class="cyber-fx rounded-md cursor-default">
+        <span class="cyber-bar-top"></span><span class="cyber-bar-bottom"></span>
+        <span class="cyber-pip-left"></span><span class="cyber-pip-right"></span>
+        <div class="chromatic-cyan"></div><div class="chromatic-magenta"></div>
+
+        <div class="relative z-10 px-3 py-1 bg-transparent border-2 border-brand-primary rounded-md transition-colors font-mono">
+          <span class="text-xs font-bold text-brand-primary uppercase tracking-widest">
+            Primary_Node
+          </span>
+        </div>
+      </div>
+
+      <!-- CYBER BADGE: Secondary -->
+      <div class="cyber-fx rounded-md cursor-default">
+        <span class="cyber-bar-top"></span><span class="cyber-bar-bottom"></span>
+        <span class="cyber-pip-left"></span><span class="cyber-pip-right"></span>
+        <div class="chromatic-cyan"></div><div class="chromatic-magenta"></div>
+
+        <div class="relative z-10 px-3 py-1 bg-transparent border-2 border-brand-secondary rounded-md transition-colors font-mono">
+          <span class="text-xs font-bold text-brand-secondary uppercase tracking-widest">
+            Secondary_Sec
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       03. SOLID HIGH-CONTRAST BADGES
+       ============================================================== -->
+  <section class="space-y-4">
+    <div class="border-l-2 border-slate-900 dark:border-white pl-2">
+      <h2 class="text-xs font-mono font-black uppercase tracking-widest text-slate-900 dark:text-white">
+        03. Solid Tech Badges
+      </h2>
+      <p class="text-[10px] font-mono text-slate-500 mt-1 uppercase">Filled variants with hard geometric cuts</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4">
+
+      <!-- SOLID: Black/White -->
+      <div class="inline-flex items-center px-3 py-1 bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-mono">
+        <span class="text-[10px] font-black uppercase tracking-widest">Core_SYS</span>
+      </div>
+
+      <!-- SOLID: Primary -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-primary text-slate-950 font-mono">
+        <span class="w-1.5 h-1.5 bg-slate-950"></span>
+        <span class="text-[10px] font-black uppercase tracking-widest">Verified</span>
+      </div>
+
+      <!-- SOLID: Secondary -->
+      <div class="inline-flex items-center px-3 py-1 bg-brand-secondary text-white font-mono rounded-full">
+        <span class="text-[10px] font-black uppercase tracking-widest">Beta_v2</span>
+      </div>
+
+      <!-- SOLID: Alert/Danger -->
+      <div class="relative inline-flex items-center px-4 py-1 bg-brand-alert text-white font-mono">
+        <!-- Cut corners effect via border injection -->
+        <span class="absolute top-0 left-0 w-1.5 h-1.5 bg-brand-light dark:bg-brand-dark"></span>
+        <span class="absolute bottom-0 right-0 w-1.5 h-1.5 bg-brand-light dark:bg-brand-dark"></span>
+        <span class="text-[10px] font-black uppercase tracking-widest">⚠ Blocked</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       04. MICRO TAGS & METADATA
+       ============================================================== -->
+  <section class="space-y-4">
+    <div class="border-l-2 border-slate-400 pl-2">
+      <h2 class="text-xs font-mono font-black uppercase tracking-widest text-slate-600 dark:text-slate-300">
+        04. Micro Meta Tags
+      </h2>
+      <p class="text-[10px] font-mono text-slate-500 mt-1 uppercase">Tiny text indicators for cards and tables</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+
+      <!-- MICRO: Default Outline -->
+      <span class="px-1.5 py-0.5 border border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-mono text-[9px] font-bold uppercase tracking-widest">
+        v3.9.4
+      </span>
+
+      <!-- MICRO: Primary Outline -->
+      <span class="px-1.5 py-0.5 border border-brand-primary text-brand-primary font-mono text-[9px] font-bold uppercase tracking-widest shadow-[0_0_5px_rgba(0,240,255,0.2)]">
+        NEW
+      </span>
+
+      <!-- MICRO: Bracket Tag -->
+      <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-brand-secondary">
+        [PRO]
+      </span>
+
+      <!-- MICRO: Dot Tag -->
+      <span class="flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+        <span class="w-1 h-1 bg-brand-primary"></span> Updated
+      </span>
+
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       LIGHT / DARK THEME TOGGLE SCRIPT
+       ============================================================== -->
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    const htmlTag = document.documentElement;
+
+    themeBtn.addEventListener('click', () => {
+      if (htmlTag.classList.contains('dark')) {
+        htmlTag.classList.remove('dark');
+        htmlTag.classList.add('light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        htmlTag.classList.remove('light');
+        htmlTag.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    // Check system or saved preference
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlTag.classList.remove('light');
+      htmlTag.classList.add('dark');
+    }
+  </script>
+
+</body>
+</html>
