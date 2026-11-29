@@ -47,3 +47,6 @@ dist-lib
 .wrangler
 .dev.vars
 .dev.vars.*
+
+# Local tooling config (MCP servers, with machine-specific paths)
+.mcp.json

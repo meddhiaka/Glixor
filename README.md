@@ -8,7 +8,6 @@ A neo-brutalist, glitch-driven UI component library and design system — built 
 
 <img src="https://github.com/user-attachments/assets/b649440d-3345-4952-8265-2594eec3dcb4" alt="Glixor component preview" width="100%" />
 
-
 [![npm version](https://img.shields.io/npm/v/@meddhiaka/glixor?logo=npm&color=d90510)](https://www.npmjs.com/package/@meddhiaka/glixor)
 [![npm downloads](https://img.shields.io/npm/dm/@meddhiaka/glixor?color=3e9aca)](https://www.npmjs.com/package/@meddhiaka/glixor)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
@@ -28,6 +27,8 @@ Built by **Dhia Kassab** — developer, 🇹🇳 Tunisian vibes
 ## Overview
 
 Glixor is a component library built around a distinctive "cyber HUD" aesthetic — hard geometric cuts, chromatic-aberration glitch effects, and a shared dual-theme (light/dark) token system. Every component draws from the same foundations: semantic color tokens, animation keyframes, and a reusable `.cyber-fx` glitch engine that any interactive component can opt into.
+
+This repository holds the component library, its Storybook (themed with the Glixor logo and palette, mounted under `/ui`), a homepage built from the library's own components, and the config to ship all of it as one Cloudflare Worker.
 
 ## Using the package
 
@@ -73,11 +74,13 @@ Dark mode is class-based: add `class="dark"` to an ancestor (usually `<html>`). 
 | Build | Vite |
 | Styling | Tailwind CSS |
 | Documentation | Storybook |
+| Package | npm, as `@meddhiaka/glixor` (ESM, CJS and types) |
+| Hosting | Cloudflare Workers with static assets |
 | Testing | Vitest + Playwright |
 
 ## Responsive
 
-Every component is desktop first and works down to a 320px phone. Storybook has **Desktop, Tablet, Mobile and Small mobile** presets in the viewport toolbar. Navbar collapses to a menu button below `md` (768px), its mega-menu opens as an inline section, and Modal, Sidebar (overlay), Tooltip, Pagination and Table adapt to the screen instead of overflowing it. A script-free check you can repeat: open any story, pick a preset, and look for sideways scrolling.
+Every component is desktop first and works down to a 320px phone. Storybook has **Desktop, Tablet, Mobile and Small mobile** presets in the viewport toolbar. Navbar collapses to a menu button below `md` (768px), its mega-menu opens as an inline section, and Modal, Sidebar (overlay), Tooltip, Pagination and Table adapt to the screen instead of overflowing it. To check by hand, open any story, pick a preset and look for sideways scrolling.
 
 ## Foundations
 
@@ -118,6 +121,8 @@ Next:
 - Form controls: Textarea, Select (dropdown), Checkbox and Switch. Table carries a small checkbox of its own until the real one lands
 - Feedback and navigation: Toast, Tabs and Popover
 - A form field wrapper shared by every input, plus Avatar and Breadcrumb
+- Table: a stacked card layout on phones (today it scrolls sideways inside its frame)
+- Tooltip: flipping away from the screen edge (today you pick the `side` yourself)
 
 ## Getting started
 
@@ -143,6 +148,10 @@ npm run preview      # http://localhost:4173/  (site)  and  http://localhost:417
 | `src/site` | The homepage, built from the library's own components |
 | `src/tailwind.css`, `tailwind-preset.cjs` | Keyframes, the `.cyber-fx` engine and the Tailwind preset that ships with the package |
 | `.storybook` | Storybook config, including the Glixor theme for its own interface |
+| `public` | Static files served as they are: logos, favicon, `404.html`, `robots.txt` and `_headers` |
+| `wrangler.jsonc` | Cloudflare Workers settings (see [Deploying](#deploying-to-cloudflare-workers)) |
+| `vite.lib.config.ts`, `tsconfig.lib.json`, `scripts` | The npm package build: bundles, type declarations and `styles.css` |
+| `docs-support` | The design references the components were built from: an HTML mockup per component family, `foundations.md` and the Storybook setup notes |
 
 ## Search engines
 
@@ -218,6 +227,15 @@ Bump `version` in `package.json` for every release. npm never allows re-publishi
 | `npm run lint` | Lint with oxlint |
 | `npm run deploy` | Build, then deploy `dist/` to Cloudflare Workers |
 | `npm run deploy:dry` | Build and validate the Cloudflare config without uploading |
+
+## Contributing
+
+Work happens in small pull requests.
+
+- **Branches** are named for the change: `feat/<name>-component`, `fix/<what>`, `chore/<what>`.
+- **Commits** are short, lowercase and imperative, one idea each, for example `add Tooltip component with glitch-in`.
+- **Pull requests** follow `.github/PULL_REQUEST_TEMPLATE.md`: a summary, then the checklist (tested locally, `npm run build` passes, stories updated, no unrelated changes).
+- A new component is a folder in `src/components` with the component, its stories and an `index.ts`, plus an export in `src/index.ts`. Check it at the Mobile and Small mobile presets in Storybook before opening the PR.
 
 ## License
 
