@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 export interface CyberFxProps {
   disabled?: boolean
-  tone?: 'default' | 'alert'
+  tone?: 'default' | 'alert' | 'hazard'
   /** Keeps the hover/focus glitch treatment persistently on — for a "this is the current one" indicator (e.g. the active page in Pagination) rather than an interaction state. */
   active?: boolean
   className?: string
