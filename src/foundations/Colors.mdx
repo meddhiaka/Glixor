@@ -4,6 +4,10 @@ import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
 
 # Semantic Color Tokens
 
+Single source: `tailwind.config.js` → `colors.brand`. Use as `bg-brand-primary`, `text-brand-alert`, `bg-brand-darkSurface`, etc. In CSS use `theme('colors.brand.primary / 0.4')` — never hardcode hex.
+
+Pair surfaces with the theme: `bg-brand-lightSurface dark:bg-brand-darkSurface`. Neon accents (cyan, yellow, green) fail contrast as text on white — use them as fills/borders with `text-slate-950`.
+
 <ColorPalette>
   <ColorItem
     title="brand-primary"

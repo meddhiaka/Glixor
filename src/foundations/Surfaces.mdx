@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Surfaces & Geometry" />
+
+# Surface Patterns
+
+<div className="grid grid-cols-3 gap-6 p-6 font-mono text-xs font-bold uppercase">
+  <div className="h-24 border-2 border-slate-900 bg-striped p-2 dark:border-white dark:text-white">bg-striped (disabled)</div>
+  <div className="h-24 border-2 border-slate-900 bg-hazard p-2 text-white">bg-hazard</div>
+  <div className="h-24 border-2 border-slate-900 bg-dither p-2 dark:border-white dark:text-white">bg-dither</div>
+</div>
+
+# Chamfers
+
+<div className="grid grid-cols-4 gap-6 p-6 font-mono text-xs font-bold uppercase text-slate-950">
+  <div className="clip-chamfer h-24 bg-brand-primary p-2">clip-chamfer</div>
+  <div className="clip-chamfer-tl-br h-24 bg-brand-primary p-2">clip-chamfer-tl-br</div>
+  <div className="clip-chamfer-lg h-24 bg-brand-primary p-2">clip-chamfer-lg</div>
+  <div className="clip-tag h-24 bg-brand-primary p-2">clip-tag</div>
+</div>
+
+# Glow & Elevation
+
+| Utility | Use |
+| :-- | :-- |
+| `shadow-glow-primary` | Cyan glow |
+| `shadow-glow-secondary` | Magenta glow |
+| `shadow-glow-alert` | Crimson glow |
+| `shadow-card-lift` | Borderless card elevation |
+| `text-glitch-static` | Static chromatic text aberration |
+
+<div className="flex gap-6 p-6 font-mono text-xs font-bold uppercase">
+  <div className="bg-brand-darkSurface p-4 text-white shadow-glow-primary">primary</div>
+  <div className="bg-brand-darkSurface p-4 text-white shadow-glow-secondary">secondary</div>
+  <div className="bg-brand-darkSurface p-4 text-white shadow-glow-alert">alert</div>
+  <div className="p-4 text-lg font-black shadow-card-lift text-glitch-static">GLITCH</div>
+</div>
