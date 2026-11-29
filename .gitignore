@@ -42,3 +42,8 @@ coverage
 
 # library build output
 dist-lib
+
+# Cloudflare Wrangler local state and secrets
+.wrangler
+.dev.vars
+.dev.vars.*
