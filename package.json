@@ -1,7 +1,6 @@
 {
-  "name": "glixor",
-  "private": true,
-  "version": "0.0.0",
+  "name": "@meddhiaka/glixor",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,11 +8,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build -o dist/ui"
-  },
-  "dependencies": {
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "build-storybook": "storybook build -o dist/ui",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/build-css.mjs",
+    "prepublishOnly": "npm run lint && npm run build:lib"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "latest",
@@ -33,10 +30,62 @@
     "oxlint": "^1.75.0",
     "playwright": "latest",
     "postcss": "^8.5.26",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
     "storybook": "^10.5.8",
     "tailwindcss": "^3.4.19",
     "typescript": "~6.0.2",
     "vite": "^8.2.0",
     "vitest": "latest"
+  },
+  "description": "A neo-brutalist, glitch-driven React component library with a built-in glitch engine, neon tokens and light/dark themes.",
+  "license": "Apache-2.0",
+  "author": "Dhia Kassab",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meddhiaka/Glixor.git"
+  },
+  "homepage": "https://github.com/meddhiaka/Glixor#readme",
+  "bugs": {
+    "url": "https://github.com/meddhiaka/Glixor/issues"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "tailwind",
+    "storybook",
+    "glitch",
+    "neo-brutalist",
+    "design-system"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist-lib/index.cjs",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js",
+      "require": "./dist-lib/index.cjs"
+    },
+    "./styles.css": "./dist-lib/styles.css",
+    "./tailwind-preset": "./tailwind-preset.cjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist-lib",
+    "tailwind-preset.cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

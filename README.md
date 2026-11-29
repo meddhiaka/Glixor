@@ -54,14 +54,20 @@ Glixor is a component library built around a distinctive "cyber HUD" aesthetic �
 | Card | Surface hierarchy, media/title/footer sub-components | ✅ | 🎥 _coming soon_ |
 | Modal | Glitch-intro sequence, focus trap, alert tone | ✅ | 🎥 _coming soon_ |
 | Pagination | Numbered pager, stepper, jump-to-page, load-more | ✅ | 🎥 _coming soon_ |
-| Skeletons | Loading placeholders | 🚧 | — |
-| Sliders | Media carousels and range tuning | 🚧 | — |
+| Skeletons | Four animated loading placeholders | ✅ | 🎥 _coming soon_ |
+| Sliders | Media carousel with slicing transitions and a hazard override skin | ✅ | 🎥 _coming soon_ |
+| Radio | Dot and card looks, glitch on selection, native keyboard support | ✅ | 🎥 _coming soon_ |
+| Tooltip | Glitch-in popover with shortcut chip, four sides, alert tone | ✅ | 🎥 _coming soon_ |
+| Progress | Bar and segmented fills, glitching head, indeterminate mode | ✅ | 🎥 _coming soon_ |
+| Sidebar | Glitch-in panel, sections, overlay mode | ✅ | 🎥 _coming soon_ |
+| Navbar | Glitch-in bar with full-width mega-menu panels | ✅ | 🎥 _coming soon_ |
+| Table | Search, sort, selection, paging and expandable rows | ✅ | 🎥 _coming soon_ |
 | Form controls | Textarea, dropdown, checkbox, switch | 🚧 | — |
 
 ## Roadmap
 
 - 📖 A standalone documentation site (separate from Storybook) is planned for the future
-- 📦 Glixor will be published as an npm package once the component set stabilizes
+- 📦 Glixor is packaged for npm as `@meddhiaka/glixor` (see [Using the package](#using-the-package))
 
 ## Getting started
 
@@ -72,6 +78,53 @@ npm run storybook
 
 Storybook runs at `http://localhost:6006`.
 
+## Using the package
+
+```bash
+npm install @meddhiaka/glixor react react-dom
+```
+
+Glixor needs [Tailwind CSS 3](https://tailwindcss.com) in your app. Three one-time steps:
+
+**1. Add the preset and let Tailwind scan the package** (`tailwind.config.js`)
+
+```js
+module.exports = {
+  presets: [require('@meddhiaka/glixor/tailwind-preset')],
+  content: [
+    './src/**/*.{js,jsx,ts,tsx}',
+    './node_modules/@meddhiaka/glixor/dist-lib/**/*.js',
+  ],
+}
+```
+
+**2. Import the styles once** (the glitch engine, keyframes, chamfers and surface patterns)
+
+```ts
+import '@meddhiaka/glixor/styles.css'
+```
+
+**3. Use the components**
+
+```tsx
+import { Button, Badge, Progress } from '@meddhiaka/glixor'
+
+<Button variant="primary">Execute</Button>
+```
+
+Dark mode is class-based: add `class="dark"` to an ancestor (usually `<html>`). Inter is the default sans font — load it yourself if you want it.
+
+## Publishing (maintainers)
+
+```bash
+npm run build:lib        # ESM + CJS bundles, .d.ts files, styles.css  ->  dist-lib/
+npm pack --dry-run       # review exactly what will be published
+npm login
+npm publish              # runs lint + build:lib first (prepublishOnly); scoped package is public via publishConfig
+```
+
+Bump `version` in `package.json` for every release — npm never allows re-publishing a version.
+
 ## Scripts
 
 | Command | Description |
@@ -79,7 +132,8 @@ Storybook runs at `http://localhost:6006`.
 | `npm run dev` | Start the Vite dev server |
 | `npm run storybook` | Start Storybook |
 | `npm run build` | Type-check and build for production |
-| `npm run build-storybook` | Build a static Storybook |
+| `npm run build-storybook` | Build a static Storybook (into `dist/ui`) |
+| `npm run build:lib` | Build the npm package into `dist-lib/` |
 
 ## License
 
