@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import type { ReactNode } from 'react'
+import { Children, cloneElement, useLayoutEffect, useRef, useState } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { Card, CardDescription, CardFooter, CardTitle } from '../components/Card'
@@ -30,12 +30,14 @@ interface KitCardProps {
   wide?: boolean
   /** Position in the grid — drives the reveal stagger. */
   index?: number
+  /** Set by ShowMoreGrid while a card is still hidden behind the fade, so it cannot be tabbed to. */
+  inert?: boolean
   children: ReactNode
 }
 
-function KitCard({ name, role, slug, story, wide = false, index = 0, children }: KitCardProps) {
+function KitCard({ name, role, slug, story, wide = false, index = 0, inert, children }: KitCardProps) {
   return (
-    <Reveal delay={(index % 3) * 90} className={`min-w-0 ${wide ? 'md:col-span-2 lg:col-span-3' : ''}`}>
+    <Reveal delay={(index % 3) * 90} inert={inert} className={`min-w-0 ${wide ? 'md:col-span-2 lg:col-span-3' : ''}`}>
     <article className="flex h-full flex-col overflow-hidden rounded-[40px] bg-[#e9edf5] p-3">
       <div className="flex min-h-[240px] flex-1 items-center justify-center px-4 py-8 sm:px-6">{children}</div>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-white p-5">
@@ -178,6 +180,105 @@ function SliderPreview() {
   )
 }
 
+/* ------------------------------------------------------------------ show more */
+
+/**
+ * Shows the first `limit` cards plus a faded peek of the next row. A floating pill on the fade reveals the rest:
+ * the container animates open and the newly visible cards blur in (they were clipped, so their reveal had not fired).
+ * Cards hidden behind the fade are `inert` so keyboard users cannot land on something they cannot see.
+ */
+function ShowMoreGrid({ limit, peek = 150, noun, children }: { limit: number; peek?: number; noun: string; children: ReactElement<{ inert?: boolean }>[] }) {
+  const items = Children.toArray(children) as ReactElement<{ inert?: boolean }>[]
+  const hidden = items.length - limit
+  const [expanded, setExpanded] = useState(false)
+  const [height, setHeight] = useState<number | 'auto'>('auto')
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
+
+  const collapsedHeight = () => {
+    const card = gridRef.current?.children[limit] as HTMLElement | undefined
+    return card ? card.offsetTop + peek : null
+  }
+
+  // Clip to "first rows + peek" before paint, and keep it right when the layout changes (resize, breakpoint).
+  useLayoutEffect(() => {
+    if (expanded) return
+    const apply = () => {
+      const h = collapsedHeight()
+      if (h) setHeight(h)
+    }
+    apply()
+    const ro = new ResizeObserver(apply)
+    if (gridRef.current) ro.observe(gridRef.current)
+    return () => ro.disconnect()
+  })
+
+  const expand = () => {
+    setExpanded(true)
+    setHeight(gridRef.current?.scrollHeight ?? 'auto')
+  }
+
+  const collapse = () => {
+    setHeight(gridRef.current?.scrollHeight ?? 'auto') // from `auto` to a number so the close can animate
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        setExpanded(false)
+        wrapRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+      }),
+    )
+  }
+
+  return (
+    <div ref={wrapRef} className="scroll-mt-24">
+      <div className="relative">
+        <div
+          style={{ height }}
+          onTransitionEnd={(e) => {
+            if (expanded && e.target === e.currentTarget && e.propertyName === 'height') setHeight('auto')
+          }}
+          className={`${expanded && height === 'auto' ? '' : 'overflow-hidden'} transition-[height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none`}
+        >
+          <div ref={gridRef} className="relative grid grid-flow-dense grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {items.map((item, i) => cloneElement(item, { inert: !expanded && i >= limit }))}
+          </div>
+        </div>
+
+        {!expanded && (
+          <>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-64 bg-gradient-to-t from-white via-white/95 to-transparent" />
+            <div className="absolute inset-x-0 bottom-4 z-30 flex justify-center">
+              <button
+                type="button"
+                onClick={expand}
+                aria-expanded={false}
+                className="group inline-flex items-center gap-4 rounded-full bg-[#d90510] py-1.5 pl-6 pr-1.5 text-base font-medium text-white shadow-[0_18px_40px_rgba(217,5,16,0.35)] ring-2 ring-[#d90510]/20 transition duration-200 hover:-translate-y-0.5 hover:bg-[#b00410] active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d90510]"
+              >
+                Show {hidden} more {noun}
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#d90510]">
+                  <Icon d={PATHS.chevronDown} size={18} stroke={2.6} className="transition-transform duration-200 group-hover:translate-y-0.5" />
+                </span>
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+
+      {expanded && (
+        <div className="mt-10 flex justify-center">
+          <button
+            type="button"
+            onClick={collapse}
+            aria-expanded
+            className="rounded-full border border-[#d90510] px-6 py-3 text-sm font-medium text-[#d90510] transition-colors hover:bg-[#d90510] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d90510]"
+          >
+            Show fewer {noun}
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 /* ------------------------------------------------------------------ section */
 
 export function Kit() {
@@ -194,7 +295,7 @@ export function Kit() {
           </a>
         </div>
 
-        <div className="grid grid-flow-dense grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ShowMoreGrid limit={6} noun="components">
           <KitCard name="Buttons" role="Actions" slug="buttons" story="components-buttons--primary" index={0}>
             <div className="flex max-w-xs flex-wrap justify-center gap-3">
               <Button size="sm">Primary</Button>
@@ -310,7 +411,7 @@ export function Kit() {
           <KitCard name="Sliders" role="Media" slug="sliders" story="components-sliders--standard" wide index={13}>
             <SliderPreview />
           </KitCard>
-        </div>
+        </ShowMoreGrid>
       </Container>
     </section>
   )
