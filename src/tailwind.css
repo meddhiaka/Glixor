@@ -465,3 +465,21 @@
   50% { opacity: 1; transform: translateX(calc(var(--dir, 1) * 4px)); clip-path: inset(0 30% 0 0); }
   100% { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
 }
+
+/* Navbar — bar tears in from above; mega-menu panel is revealed top-down in glitching bands */
+@keyframes navbarGlitchIn {
+  0% { opacity: 0; transform: translateY(-28px) scaleY(0.4) skewX(-10deg); clip-path: inset(45% 0 45% 0); filter: drop-shadow(10px 0 0 theme('colors.brand.secondary')) drop-shadow(-10px 0 0 theme('colors.brand.primary')); }
+  20% { opacity: 1; transform: translate(12px, 4px) skewX(6deg); clip-path: inset(0 55% 0 0); }
+  40% { transform: translate(-9px, -2px); clip-path: inset(0 0 0 50%); filter: drop-shadow(-8px 0 0 theme('colors.brand.primary')); }
+  60% { transform: translate(5px, 0); clip-path: inset(10% 0 15% 0); }
+  80% { transform: translate(-2px, 0); clip-path: inset(0 0 0 0); filter: none; }
+  100% { opacity: 1; transform: none; clip-path: inset(-6px); filter: none; }
+}
+
+@keyframes navbarPanelIn {
+  0% { opacity: 0; transform: translateY(-14px); clip-path: inset(0 0 100% 0); filter: drop-shadow(8px 0 0 theme('colors.brand.secondary')) drop-shadow(-8px 0 0 theme('colors.brand.primary')); }
+  30% { opacity: 1; transform: translateX(8px); clip-path: inset(0 0 60% 0); }
+  55% { transform: translateX(-6px); clip-path: inset(0 0 25% 0); filter: drop-shadow(-6px 0 0 theme('colors.brand.primary')); }
+  80% { transform: translateX(2px); clip-path: inset(0 0 0 0); filter: none; }
+  100% { opacity: 1; transform: none; clip-path: inset(-6px); filter: none; }
+}

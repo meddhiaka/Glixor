@@ -42,6 +42,8 @@ export default {
         'slice-magenta': 'sliceMagenta 0.35s infinite linear alternate-reverse',
         'modal-enter': 'modalGlitchIn 0.45s cubic-bezier(0.25, 1, 0.5, 1) forwards',
         'backdrop-enter': 'backdropFlicker 0.4s ease-out forwards',
+        'navbar-in': 'navbarGlitchIn 0.5s steps(10, end) backwards',
+        'navbar-panel': 'navbarPanelIn 0.35s steps(7, end) backwards',
         'sidebar-in': 'sidebarGlitchIn 0.45s steps(9, end) both',
         'sidebar-out': 'sidebarGlitchOut 0.28s steps(6, end) forwards',
         'sidebar-item': 'sidebarItemIn 0.3s steps(5, end) both',
