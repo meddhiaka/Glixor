@@ -31,7 +31,7 @@ const SIZE_CLASSES: Record<ModalSize, string> = {
 
 const DIALOG_TONE_CLASSES: Record<ModalTone, string> = {
   default: 'border-slate-900 dark:border-white shadow-2xl',
-  alert: 'border-brand-alert shadow-[0_0_30px_rgba(255,0,60,0.15)]',
+  alert: 'border-brand-alert shadow-[0_0_30px_theme(colors.brand.alert/0.15)]',
 }
 
 const GLITCH_INTRO_MS = 1500

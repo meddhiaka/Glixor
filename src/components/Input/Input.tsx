@@ -74,7 +74,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const boxClasses = [
     'group relative z-10 flex w-full items-center transition-colors',
     error
-      ? 'border-2 border-brand-alert bg-red-500/10 shadow-[0_0_10px_rgba(255,0,60,0.2)]'
+      ? 'border-2 border-brand-alert bg-red-500/10 shadow-[0_0_10px_theme(colors.brand.alert/0.2)]'
       : `${LOOK_CLASSES[look]} focus-within:border-brand-primary`,
   ]
     .filter(Boolean)
