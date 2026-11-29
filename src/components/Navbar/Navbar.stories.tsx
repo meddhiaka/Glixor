@@ -60,3 +60,9 @@ export const LinksOnly: Story = {
     </div>
   ),
 }
+
+/** The same navbar below `md`: one menu button; links, the mega-menu (as an inline section) and the actions open as a stacked menu. */
+export const Mobile: Story = {
+  globals: { viewport: { value: 'mobile', isRotated: false } },
+  render: Standard.render,
+}

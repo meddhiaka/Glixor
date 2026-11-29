@@ -43,7 +43,7 @@ export const WithoutGlitch: Story = { args: { glitch: false, shortcut: 'F' } }
 
 export const Sides: Story = {
   render: (args) => (
-    <div className="grid grid-cols-2 gap-x-40 gap-y-24 p-24">
+    <div className="grid grid-cols-2 gap-x-10 gap-y-20 px-16 py-12 sm:gap-x-40 sm:gap-y-24 sm:p-24">
       {(['top', 'bottom', 'left', 'right'] as const).map((side) => (
         <Tooltip key={side} {...args} side={side} open content={side}>
           <Button variant="ghost" glitch={false} size="sm">
