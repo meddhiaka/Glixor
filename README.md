@@ -155,6 +155,39 @@ Not every host reads `public/_headers` (Netlify and Cloudflare Pages do). On ano
 
 **To allow indexing at launch**, remove the meta tags from the three HTML files, replace `public/robots.txt` with `User-agent: *` and `Allow: /`, and delete the `NO_INDEX` headers in `vite.config.ts` and `public/_headers`.
 
+## Deploying to Cloudflare Workers
+
+The whole project deploys as one **Cloudflare Worker with static assets**: the homepage at `/` and Storybook at `/ui/`, from the `dist/` folder. There is no Worker script, so nothing runs on the server. `wrangler.jsonc` holds the settings:
+
+| Setting | Value | Why |
+| :--- | :--- | :--- |
+| `assets.directory` | `./dist` | The output of `npm run build` (site plus `dist/ui`) |
+| `html_handling` | `auto-trailing-slash` | `/ui/` is served from `dist/ui/index.html`, and `/ui` redirects to `/ui/` |
+| `not_found_handling` | `404-page` | Unknown paths get `dist/404.html` (from `public/404.html`), not the homepage |
+
+**First deploy**
+
+```bash
+npx wrangler login     # once: authorizes your Cloudflare account in the browser
+npm run deploy         # builds, then uploads dist/ and prints the *.workers.dev URL
+```
+
+`npm run deploy:dry` builds and validates the config without uploading anything (no login needed).
+
+**Deploy on every push.** In the Cloudflare dashboard (Workers & Pages), create a Worker from the GitHub repository and set the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
+
+**Custom domain.** Worker, Settings, Domains & Routes, then add the domain.
+
+**Checks after deploying**
+
+```bash
+curl -I https://<your-url>/                 # 200, with x-robots-tag: noindex ...
+curl -I https://<your-url>/ui               # 307 to /ui/
+curl -I https://<your-url>/does-not-exist   # 404 (the branded page)
+```
+
+`public/_headers` is copied into `dist/` and Cloudflare applies it, so the no-index header from [Search engines](#search-engines) is sent on every route. Note that Cloudflare serves `/ui/iframe.html` through a redirect to `/ui/iframe` and keeps the query string, which Storybook follows without trouble.
+
 ## Publishing (maintainers)
 
 ```bash
@@ -179,6 +212,8 @@ Bump `version` in `package.json` for every release. npm never allows re-publishi
 | `npm run build-storybook` | Build only the static Storybook (into `dist/ui`) |
 | `npm run build:lib` | Build the npm package into `dist-lib/` |
 | `npm run lint` | Lint with oxlint |
+| `npm run deploy` | Build, then deploy `dist/` to Cloudflare Workers |
+| `npm run deploy:dry` | Build and validate the Cloudflare config without uploading |
 
 ## License
 
