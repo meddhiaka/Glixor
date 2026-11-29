@@ -44,8 +44,13 @@ function storybookMount(): Plugin {
 }
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
+/** Keeps every response (site and Storybook) out of search results. Remove at launch, see the README. */
+const NO_INDEX = { 'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet, noimageindex' }
+
 export default defineConfig({
   plugins: [react(), storybookMount()],
+  server: { headers: NO_INDEX },
+  preview: { headers: NO_INDEX },
   test: {
     projects: [{
       extends: true,

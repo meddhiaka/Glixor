@@ -1,0 +1,3 @@
+# Netlify / Cloudflare Pages format. Other hosts: set the same response header in their config.
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
