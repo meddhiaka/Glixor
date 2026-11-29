@@ -5,6 +5,9 @@ export const FRINGE_BLUE = '#3e9aca'
 /** The pink fringe of the same glitch. */
 export const FRINGE_PINK = '#e836b0'
 
+/** Spread onto any link that leaves the page: it opens in a new tab and cannot touch this one. */
+export const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const
+
 export const REPO_URL = 'https://github.com/meddhiaka/Glixor'
 export const CREATOR_URL = 'https://www.linkedin.com/in/meddhiaka/'
 /** The creator's LinkedIn handle, shown as the link text so it reads as a person's profile. */
