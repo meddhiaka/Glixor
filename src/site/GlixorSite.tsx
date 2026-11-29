@@ -3,7 +3,7 @@ import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { Progress } from '../components/Progress'
 import { Radio, RadioGroup } from '../components/Radio'
-import { ACCENT, PATHS, REPO_URL, STORYBOOK_URL } from './consts'
+import { ACCENT, CONTACT_EMAIL, CREATOR_HANDLE, CREATOR_URL, PATHS, REPO_URL, STORYBOOK_URL } from './consts'
 import { Kit } from './Kit'
 import { Npm } from './Npm'
 import { Container, Icon, LogoPill, PillButton, Reveal, SectionTitle, TechLogo } from './ui'
@@ -126,8 +126,6 @@ function SiteNav() {
 
 /* ------------------------------------------------------------------ hero */
 
-const FACTS = ['14 components', '5 neon tokens', 'Light & dark', 'Apache-2.0'] as const
-
 /** The Storybook mark on a white chip — the pink icon would vanish directly on a red button. */
 const SB_CHIP = (
   <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white">
@@ -177,14 +175,6 @@ function Hero() {
           <PillButton variant="primary" href="#kit">Browse components</PillButton>
           <PillButton variant="white" href={STORYBOOK_URL} icon={<TechLogo name="storybookMark" height={22} decorative />}>Open Storybook</PillButton>
         </div>
-        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-700">
-          {FACTS.map((f) => (
-            <li key={f} className="flex items-center gap-2">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: ACCENT }} />
-              {f}
-            </li>
-          ))}
-        </ul>
 
         </Reveal>
 
@@ -384,7 +374,26 @@ function Footer() {
             </div>
           </div>
         </div>
-        <p className="mt-12 border-t border-black/10 pt-6 text-sm text-[#64748b]">© 2026 Glixor · Apache-2.0 · Built by Dhia Kassab</p>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-black/10 pt-6 text-sm text-[#64748b]">
+          <p>© 2026 Glixor · Apache-2.0</p>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span>Built by</span>
+            <a
+              href={CREATOR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${CREATOR_HANDLE} on LinkedIn`}
+              className="group inline-flex items-center gap-2 font-medium text-[#0a0b10] transition-colors hover:text-[#0a66c2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d90510]"
+            >
+              <TechLogo name="linkedin" height={20} decorative className="rounded-[4px] bg-[#0a66c2]" />
+              {CREATOR_HANDLE}
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-[#d90510] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d90510]">
+              {CONTACT_EMAIL}
+            </a>
+          </p>
+        </div>
       </Container>
     </footer>
   )

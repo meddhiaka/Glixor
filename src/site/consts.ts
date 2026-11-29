@@ -6,6 +6,10 @@ export const FRINGE_BLUE = '#3e9aca'
 export const FRINGE_PINK = '#e836b0'
 
 export const REPO_URL = 'https://github.com/meddhiaka/Glixor'
+export const CREATOR_URL = 'https://www.linkedin.com/in/meddhiaka/'
+/** The creator's LinkedIn handle, shown as the link text so it reads as a person's profile. */
+export const CREATOR_HANDLE = 'meddhiaka'
+export const CONTACT_EMAIL = 'mohameddhiakb@gmail.com'
 /** Storybook is mounted under /ui (static build in dist/ui; redirected to the dev server while developing). */
 export const STORYBOOK_URL = '/ui/?path=/docs/foundations-colors--docs'
 export const storyDocs = (slug: string) => `/ui/?path=/docs/components-${slug}--docs`
@@ -39,6 +43,8 @@ export const storyCanvas = (id: string) => `/ui/?path=/story/${id}`
 
 /** Logos in public/assets, with intrinsic sizes so images reserve their space (no layout shift). */
 export const LOGOS = {
+  /** The tile of InBug-White.png without the registered mark: a white square with a transparent "in", so it needs a LinkedIn-blue background behind it. */
+  linkedin: { src: '/assets/linkedin-bug.png', alt: 'LinkedIn', width: 778, height: 778 },
   github: { src: '/assets/GitHub_Invertocat_Black.png', alt: 'GitHub', width: 294, height: 288 },
   npm: { src: '/assets/Npm_idTOrUuxMp_0.png', alt: 'npm', width: 820, height: 319 },
   react: { src: '/assets/React_Logo_1.png', alt: 'React', width: 800, height: 720 },
