@@ -20,7 +20,7 @@ export function Icon({ d, size = 24, stroke = 1.8, className = '' }: { d: string
 export function LogoPill({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
   const h = { sm: 'h-14', md: 'h-[68px]', lg: 'h-24' }[size]
   return (
-    <a href="#top" aria-label="Glixor — back to top" className="inline-flex shrink-0 items-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d90510]">
+    <a href="#top" aria-label="Glixor, back to top" className="inline-flex shrink-0 items-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d90510]">
       <img src="/logo.png" alt="Glixor" width={448} height={341} className={`${h} w-auto`} />
     </a>
   )

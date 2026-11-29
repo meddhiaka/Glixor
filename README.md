@@ -63,7 +63,7 @@ import { Button, Badge, Progress } from '@meddhiaka/glixor'
 <Button variant="primary">Execute</Button>
 ```
 
-Dark mode is class-based: add `class="dark"` to an ancestor (usually `<html>`). Inter is the default sans font — load it yourself if you want it.
+Dark mode is class-based: add `class="dark"` to an ancestor (usually `<html>`). Inter is the default sans font, so load it yourself if you want it.
 
 ## Tech stack
 
@@ -104,38 +104,66 @@ Dark mode is class-based: add `class="dark"` to an ancestor (usually `<html>`). 
 
 ## Roadmap
 
-- 📖 A standalone documentation site (separate from Storybook) is planned for the future
-- 📦 Glixor is packaged for npm as `@meddhiaka/glixor` (see [Using the package](#using-the-package))
+Shipped:
+
+- 📦 Published on npm as [`@meddhiaka/glixor`](https://www.npmjs.com/package/@meddhiaka/glixor), see [Using the package](#using-the-package)
+- 🌐 A homepage at the site root with every component running live, and Storybook (docs, controls, stories) mounted under `/ui`
+
+Next:
+
+- Form controls: Textarea, Select (dropdown), Checkbox and Switch. Table carries a small checkbox of its own until the real one lands
+- Feedback and navigation: Toast, Tabs, Popover and a mobile layout for Navbar
+- A form field wrapper shared by every input, plus Avatar and Breadcrumb
 
 ## Getting started
 
 ```bash
 npm install
-npm run storybook
+npm run dev          # the homepage, at http://localhost:5173/
+npm run storybook    # Storybook, at http://localhost:6006/
 ```
 
-Storybook runs at `http://localhost:6006`.
+In development `/ui` on the homepage server redirects to Storybook. A production build puts them together:
+
+```bash
+npm run build        # the site in dist/ and Storybook in dist/ui
+npm run preview      # http://localhost:4173/  (site)  and  http://localhost:4173/ui/  (Storybook)
+```
+
+### Project layout
+
+| Path | What lives there |
+| :--- | :--- |
+| `src/components` | The library: one folder per component (component, stories, `index.ts`) |
+| `src/index.ts` | The public entry point of the npm package |
+| `src/site` | The homepage, built from the library's own components |
+| `src/tailwind.css`, `tailwind-preset.cjs` | Keyframes, the `.cyber-fx` engine and the Tailwind preset that ships with the package |
+| `.storybook` | Storybook config, including the Glixor theme for its own interface |
 
 ## Publishing (maintainers)
 
 ```bash
-npm run build:lib        # ESM + CJS bundles, .d.ts files, styles.css  ->  dist-lib/
-npm pack --dry-run       # review exactly what will be published
-npm login
-npm publish              # runs lint + build:lib first (prepublishOnly); scoped package is public via publishConfig
+git checkout main && git pull
+npm run build:lib            # ESM + CJS bundles, .d.ts files, styles.css  ->  dist-lib/
+npm publish --dry-run        # review exactly what will be published
+npm publish --auth-type=web  # runs lint + build:lib first (prepublishOnly)
 ```
 
-Bump `version` in `package.json` for every release — npm never allows re-publishing a version.
+With a passkey or security key on the npm account there is no one-time code to type. `npm publish --auth-type=web` prints a link, you open it and approve with the passkey (on Windows, "use a phone or tablet" and scan the QR code with your phone). The scoped package is public through `publishConfig`.
+
+Bump `version` in `package.json` for every release. npm never allows re-publishing a version, and the README shown on the npm page is the one inside the published package, so README changes need a new version too.
 
 ## Scripts
 
 | Command | Description |
 | :--- | :--- |
-| `npm run dev` | Start the Vite dev server |
+| `npm run dev` | Start the homepage dev server (`/ui` redirects to Storybook) |
 | `npm run storybook` | Start Storybook |
-| `npm run build` | Type-check and build for production |
-| `npm run build-storybook` | Build a static Storybook (into `dist/ui`) |
+| `npm run build` | Type-check, then build the site (`dist/`) and Storybook (`dist/ui`) |
+| `npm run preview` | Serve the production build locally |
+| `npm run build-storybook` | Build only the static Storybook (into `dist/ui`) |
 | `npm run build:lib` | Build the npm package into `dist-lib/` |
+| `npm run lint` | Lint with oxlint |
 
 ## License
 

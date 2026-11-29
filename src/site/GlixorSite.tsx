@@ -137,7 +137,7 @@ const SB_CHIP = (
 
 const TOOLS = [
   { name: 'react', label: 'React', href: 'https://react.dev', external: true, height: 42 },
-  { name: 'storybook', label: 'Storybook — Glixor component docs', href: STORYBOOK_URL, external: false, height: 36 },
+  { name: 'storybook', label: 'Storybook: Glixor component docs', href: STORYBOOK_URL, external: false, height: 36 },
   { name: 'npm', label: 'npm', href: 'https://www.npmjs.com', external: true, height: 32 },
   { name: 'github', label: 'Glixor on GitHub', href: REPO_URL, external: true, height: 42 },
 ] as const
@@ -171,7 +171,7 @@ function Hero() {
           Glitch-Ready Interfaces Assembled Instantly
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-700 md:text-xl">
-          Glixor is a neo-brutalist React component kit with a built-in glitch engine — hard geometry, neon tokens, light and dark.
+          Glixor is a neo-brutalist React component kit with a built-in glitch engine: hard geometry, neon tokens, light and dark.
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <PillButton variant="primary" href="#kit">Browse components</PillButton>
@@ -312,84 +312,44 @@ function Install() {
 
 /* ------------------------------------------------------------------ faq */
 
-const FAQ_GROUPS = [
-  {
-    id: 'users',
-    label: 'For users',
-    items: [
-      ['Will the glitch make text hard to read?', 'No — that is the one rule. Glitches live on borders, frames and overlays; labels, values and body text never move, shake or split into colour channels. The effect decorates the container, not the content.'],
-      ['I get motion sick. Can I turn the effects off?', 'Yes, twice over. If your device is set to reduce motion, every glitch becomes a static state automatically — no setting to find. And developers can switch any component\'s effect off with a single prop, glitch={false}.'],
-      ['Can I use it with a keyboard and a screen reader?', 'That is the aim. Radios, table checkboxes and inputs are real native elements underneath, so arrow keys, focus and labels work by default; the navbar menus, sidebar, modal and progress bars add ARIA roles and focus handling on top. It is not formally audited, and the neon accents on white need care for contrast.'],
-    ],
-  },
-  {
-    id: 'business',
-    label: 'For business',
-    items: [
-      ['Can we ship Glixor in a commercial product?', 'Yes. It is Apache-2.0: free for commercial use, no fee, no UI attribution banner. You keep the licence and notice files when you redistribute the code, and the licence includes a patent grant — the part legal teams usually ask about.'],
-      ['What happens if the project stops being maintained?', 'You are not locked in. Every component is a short, typed file you can read, copy into your own repo and keep changing; there is no runtime service and no hidden dependency beyond React. Worst case you fork it — which the licence allows.'],
-      ['Can it look like our brand instead of neon cyan?', 'Yes. Colours, glow shadows and animations come from one Tailwind preset, so a brand colour is a one-line change that reaches every component. The hard geometry and the glitch engine are the part you keep; the palette is yours.'],
-      ['Is there support or an SLA?', 'No — and it is better to know that up front. Glixor is open source, built by one developer, with issues and pull requests on GitHub. If you need guarantees, vendor the code and own it, which is why the components are small enough to read.'],
-    ],
-  },
-  {
-    id: 'curious',
-    label: 'Curious',
-    items: [
-      ['Why glitch? Isn\'t that a gimmick?', 'It is feedback with a personality. Every effect is tied to something that happened: a selection, a hover, a modal opening, content loading. A radio that tears as you pick it tells you the choice registered, and effects can be turned off per component.'],
-      ['How heavy is it?', 'Light. The whole library is about 15 kB of gzipped JavaScript plus about 18 kB of CSS, with no UI runtime. The effects are plain CSS keyframes on transforms and clip-paths — there is no JavaScript animation loop running in the background.'],
-      ['What is missing today?', 'Form controls: textarea, dropdown, checkbox and switch are next on the roadmap, after the fourteen components that exist now. Table already carries a small checkbox of its own until the real one lands.'],
-    ],
-  },
+const FAQ = [
+  [
+    'Why glitch? Isn\'t that a gimmick?',
+    'It is feedback with a personality. Every effect is tied to something that happened: a selection, a hover, a modal opening, content loading. A radio that tears as you pick it tells you the choice registered. And it never gets in the way of reading, because the effect lives on borders and overlays while text stays still, and devices set to reduce motion get static versions automatically.',
+  ],
+  [
+    'What happens if the project stops being maintained?',
+    'You are not locked in. Every component is a short, typed file you can read, copy into your own repo and keep changing. There is no runtime service and no hidden dependency beyond React, and the Apache-2.0 licence lets you fork it and ship it commercially. It also includes a patent grant, the part legal teams usually ask about.',
+  ],
+  [
+    'Will all those effects slow my site down?',
+    'No. The whole library is about 15 kB of gzipped JavaScript plus about 18 kB of CSS, with no UI runtime. The effects are plain CSS keyframes on transforms and clip-paths, so there is no JavaScript animation loop running in the background, and every component can switch its effect off with one prop.',
+  ],
 ] as const
 
 function Faq() {
-  const [group, setGroup] = useState<(typeof FAQ_GROUPS)[number]['id']>('users')
   const [open, setOpen] = useState(0)
-  const current = FAQ_GROUPS.find((g) => g.id === group) ?? FAQ_GROUPS[0]
-
   return (
     <section className="py-14 md:py-20">
       <Container>
         <SectionTitle id="faq" title="Questions">
-          For the people who use it, the people who pay for it, and the ones who just wonder.
+          Three questions people actually ask.
         </SectionTitle>
-
-        <div className="mx-auto max-w-3xl">
-          <div className="mb-6 flex w-fit max-w-full flex-wrap gap-1 rounded-full bg-[#f4f6fb] p-1.5" role="tablist" aria-label="Question groups">
-            {FAQ_GROUPS.map((g) => (
-              <button
-                key={g.id}
-                type="button"
-                role="tab"
-                aria-selected={group === g.id}
-                onClick={() => {
-                  setGroup(g.id)
-                  setOpen(0)
-                }}
-                className={`rounded-full px-5 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d90510] ${group === g.id ? 'bg-[#d90510] text-white' : 'text-[#0a0b10] hover:bg-white'}`}
-              >
-                {g.label}
-              </button>
-            ))}
-          </div>
-
-          <div role="tabpanel" className="space-y-3">
-            {current.items.map(([q, a], i) => {
-              const isOpen = open === i
-              return (
-                <div key={q} className="rounded-[28px] bg-[#f4f6fb] px-6 py-5">
-                  <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center justify-between gap-4 text-left text-lg font-medium text-black">
-                    {q}
-                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${isOpen ? 'text-white' : 'text-black'}`} style={isOpen ? { background: ACCENT } : undefined}>
-                      <Icon d={isOpen ? PATHS.minus : PATHS.plus} size={16} stroke={2.6} />
-                    </span>
-                  </button>
-                  {isOpen && <p className="mt-3 max-w-2xl text-base leading-7 text-[#475569]">{a}</p>}
-                </div>
-              )
-            })}
-          </div>
+        <div className="mx-auto max-w-3xl space-y-3">
+          {FAQ.map(([q, a], i) => {
+            const isOpen = open === i
+            return (
+              <div key={q} className="rounded-[28px] bg-[#f4f6fb] px-6 py-5">
+                <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center justify-between gap-4 text-left text-lg font-medium text-black">
+                  {q}
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${isOpen ? 'text-white' : 'text-black'}`} style={isOpen ? { background: ACCENT } : undefined}>
+                    <Icon d={isOpen ? PATHS.minus : PATHS.plus} size={16} stroke={2.6} />
+                  </span>
+                </button>
+                {isOpen && <p className="mt-3 max-w-2xl text-base leading-7 text-[#475569]">{a}</p>}
+              </div>
+            )
+          })}
         </div>
       </Container>
     </section>
