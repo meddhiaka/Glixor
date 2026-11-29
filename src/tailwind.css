@@ -431,3 +431,14 @@
   60% { opacity: 0; }
   100% { opacity: 1; }
 }
+
+/* Progress — laser sweep inside the fill, and a block that glitches across an indeterminate track */
+@keyframes progressSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+@keyframes progressIndeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
