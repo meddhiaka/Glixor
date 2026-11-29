@@ -1,7 +1,9 @@
-/** Accent from the reference palette. */
-export const ACCENT = '#ff007f'
-/** Library primary — highlights, never behind white text. */
-export const CYAN = '#00f0ff'
+/** Main accent — the red of the Glixor logo (measured from public/logo.png: the artwork averages #d90510). */
+export const ACCENT = '#d90510'
+/** Secondary accent — the blue chromatic fringe of the logo's glitch effect. */
+export const FRINGE_BLUE = '#3e9aca'
+/** The pink fringe of the same glitch. */
+export const FRINGE_PINK = '#e836b0'
 
 export const REPO_URL = 'https://github.com/meddhiaka/Glixor'
 /** Storybook is mounted under /ui (static build in dist/ui; redirected to the dev server while developing). */
@@ -34,3 +36,13 @@ export const PATHS = {
 }
 /** Deep link to a story's canvas (first story of a component). */
 export const storyCanvas = (id: string) => `/ui/?path=/story/${id}`
+
+/** Logos in public/assets, with intrinsic sizes so images reserve their space (no layout shift). */
+export const LOGOS = {
+  github: { src: '/assets/GitHub_Invertocat_Black.png', alt: 'GitHub', width: 294, height: 288 },
+  npm: { src: '/assets/Npm_idTOrUuxMp_0.png', alt: 'npm', width: 820, height: 319 },
+  react: { src: '/assets/React_Logo_1.png', alt: 'React', width: 800, height: 720 },
+  storybook: { src: '/assets/Storybook_iduDCZNNAs_1.png', alt: 'Storybook', width: 800, height: 160 },
+  /** The pink book icon on its own (cropped from the Storybook logo) — for buttons, where the dark wordmark would not read. */
+  storybookMark: { src: '/assets/storybook-mark.png', alt: 'Storybook', width: 128, height: 128 },
+} as const

@@ -15,8 +15,8 @@ import { Slider } from '../components/Slider'
 import { Table } from '../components/Table'
 import type { TableColumn } from '../components/Table'
 import { Tooltip } from '../components/Tooltip'
-import { ACCENT, PATHS, storyCanvas, storyDocs } from './consts'
-import { Container, Icon, SectionTitle } from './ui'
+import { ACCENT, PATHS, STORYBOOK_URL, storyCanvas, storyDocs } from './consts'
+import { Container, Icon, Reveal, SectionTitle, TechLogo } from './ui'
 
 /* ------------------------------------------------------------------ card shell */
 
@@ -28,13 +28,16 @@ interface KitCardProps {
   /** First story id, e.g. `components-buttons--primary` → opens the canvas with controls. */
   story: string
   wide?: boolean
+  /** Position in the grid — drives the reveal stagger. */
+  index?: number
   children: ReactNode
 }
 
-function KitCard({ name, role, slug, story, wide = false, children }: KitCardProps) {
+function KitCard({ name, role, slug, story, wide = false, index = 0, children }: KitCardProps) {
   return (
-    <article className={`flex flex-col overflow-hidden rounded-[40px] bg-[#e9edf5] p-3 ${wide ? 'md:col-span-2 lg:col-span-3' : ''}`}>
-      <div className="flex min-h-[300px] flex-1 items-center justify-center px-4 py-10 sm:px-6">{children}</div>
+    <Reveal delay={(index % 3) * 90} className={`min-w-0 ${wide ? 'md:col-span-2 lg:col-span-3' : ''}`}>
+    <article className="flex h-full flex-col overflow-hidden rounded-[40px] bg-[#e9edf5] p-3">
+      <div className="flex min-h-[240px] flex-1 items-center justify-center px-4 py-8 sm:px-6">{children}</div>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-white p-5">
         <div>
           <h3 className="text-lg font-medium text-black">{name}</h3>
@@ -43,22 +46,23 @@ function KitCard({ name, role, slug, story, wide = false, children }: KitCardPro
         <div className="flex items-center gap-2">
           <a
             href={storyCanvas(story)}
-            className="rounded-full border border-[#0a0b10]/15 px-4 py-2.5 text-sm font-medium text-black transition-colors hover:border-[#0a0b10] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff007f]"
+            className="rounded-full border border-[#0a0b10]/15 px-4 py-2.5 text-sm font-medium text-black transition-colors hover:border-[#d90510] hover:text-[#d90510] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d90510]"
           >
             Playground
           </a>
           <a
             href={storyDocs(slug)}
-            className="group flex items-center gap-3 rounded-full bg-[#0a0b10] py-1 pl-4 pr-1 text-sm font-medium text-white transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff007f]"
+            className="group flex items-center gap-3 rounded-full bg-[#d90510] py-1 pl-4 pr-1 text-sm font-medium text-white transition-transform hover:scale-[1.03] hover:bg-[#b00410] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d90510]"
           >
             Docs
-            <span className="flex h-8 w-8 items-center justify-center rounded-full text-white" style={{ background: ACCENT }}>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white" style={{ color: ACCENT }}>
               <Icon d={PATHS.arrow} size={14} stroke={2.4} />
             </span>
           </a>
         </div>
       </div>
     </article>
+    </Reveal>
   )
 }
 
@@ -70,9 +74,9 @@ const slide = (from: string, to: string, text: string) =>
   )}`
 
 const SLIDES = [
-  { src: slide('#0a3d4a', '#00f0ff', 'NODE_01'), alt: 'Cyan gradient slide' },
-  { src: slide('#3d0a35', '#ff007f', 'NODE_02'), alt: 'Magenta gradient slide' },
-  { src: slide('#1a0a4a', '#22273b', 'NODE_03'), alt: 'Violet gradient slide' },
+  { src: slide('#7a0008', '#d90510', 'NODE_01'), alt: 'Red gradient slide' },
+  { src: slide('#1d4e6b', '#3e9aca', 'NODE_02'), alt: 'Blue gradient slide' },
+  { src: slide('#6b1253', '#e836b0', 'NODE_03'), alt: 'Pink gradient slide' },
 ]
 
 interface Row {
@@ -178,14 +182,20 @@ function SliderPreview() {
 
 export function Kit() {
   return (
-    <section className="pb-20 md:pb-28">
+    <section className="py-14 md:py-20">
       <Container>
         <SectionTitle id="kit" title="Components">
           Fourteen components, live in their own cards. Try them here, then open any one in Storybook.
         </SectionTitle>
+        <div className="-mt-6 mb-12 flex items-center justify-center gap-3 text-sm text-[#475569] md:-mt-10">
+          Documented with
+          <a href={STORYBOOK_URL} aria-label="Storybook" className="transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d90510]">
+            <TechLogo name="storybook" height={22} />
+          </a>
+        </div>
 
-        <div className="grid grid-flow-dense gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <KitCard name="Buttons" role="Actions" slug="buttons" story="components-buttons--primary">
+        <div className="grid grid-flow-dense grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <KitCard name="Buttons" role="Actions" slug="buttons" story="components-buttons--primary" index={0}>
             <div className="flex max-w-xs flex-wrap justify-center gap-3">
               <Button size="sm">Primary</Button>
               <Button size="sm" variant="secondary">Secondary</Button>
@@ -196,7 +206,7 @@ export function Kit() {
             </div>
           </KitCard>
 
-          <KitCard name="Badges" role="Status" slug="badges" story="components-badges--status-active">
+          <KitCard name="Badges" role="Status" slug="badges" story="components-badges--status-active" index={1}>
             <div className="flex max-w-xs flex-wrap justify-center gap-2.5">
               <Badge variant="success" look="outline" dot>Online</Badge>
               <Badge variant="warning" look="solid">Beta</Badge>
@@ -208,14 +218,14 @@ export function Kit() {
             </div>
           </KitCard>
 
-          <KitCard name="Inputs" role="Forms" slug="inputs" story="components-inputs--standard">
+          <KitCard name="Inputs" role="Forms" slug="inputs" story="components-inputs--standard" index={2}>
             <div className="w-full max-w-xs space-y-5">
               <Input label="Email" type="email" placeholder="you@glixor.dev" size="sm" hint="We never share it." />
               <Input label="Access token" placeholder="paste token" size="sm" error="Invalid token" required />
             </div>
           </KitCard>
 
-          <KitCard name="Cards" role="Surfaces" slug="cards" story="components-cards--profile-card">
+          <KitCard name="Cards" role="Surfaces" slug="cards" story="components-cards--profile-card" index={3}>
             <div className="w-full max-w-xs">
               <Card surface="default" rounded="lg" padding="sm">
                 <CardTitle size="sm">Neon Cyan theme</CardTitle>
@@ -228,11 +238,11 @@ export function Kit() {
             </div>
           </KitCard>
 
-          <KitCard name="Modals" role="Overlays" slug="modals" story="components-modals--standard">
+          <KitCard name="Modals" role="Overlays" slug="modals" story="components-modals--standard" index={4}>
             <ModalPreview />
           </KitCard>
 
-          <KitCard name="Navbar" role="Navigation" slug="navbar" story="components-navbar--standard">
+          <KitCard name="Navbar" role="Navigation" slug="navbar" story="components-navbar--standard" index={5}>
             <div className="w-full self-start pt-4">
               <Navbar aria-label="Navbar demo" brand={<span className="font-mono text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white">GLIXOR_</span>}>
                 <NavbarItem
@@ -250,11 +260,11 @@ export function Kit() {
             </div>
           </KitCard>
 
-          <KitCard name="Pagination" role="Navigation" slug="pagination" story="components-pagination--standard">
+          <KitCard name="Pagination" role="Navigation" slug="pagination" story="components-pagination--standard" index={6}>
             <PaginationPreview />
           </KitCard>
 
-          <KitCard name="Progress" role="Feedback" slug="progress" story="components-progress--standard">
+          <KitCard name="Progress" role="Feedback" slug="progress" story="components-progress--standard" index={7}>
             <div className="w-full max-w-xs space-y-5">
               <Progress value={72} label="hang tight" showValue />
               <Progress value={45} variant="segmented" tone="secondary" size="sm" showValue />
@@ -263,15 +273,15 @@ export function Kit() {
             </div>
           </KitCard>
 
-          <KitCard name="Radio" role="Forms" slug="radio" story="components-radio--standard">
+          <KitCard name="Radio" role="Forms" slug="radio" story="components-radio--standard" index={8}>
             <RadioPreview />
           </KitCard>
 
-          <KitCard name="Sidebar" role="Navigation" slug="sidebar" story="components-sidebar--standard">
+          <KitCard name="Sidebar" role="Navigation" slug="sidebar" story="components-sidebar--standard" index={9}>
             <SidebarPreview />
           </KitCard>
 
-          <KitCard name="Skeletons" role="Loading" slug="skeletons" story="components-skeletons--laser">
+          <KitCard name="Skeletons" role="Loading" slug="skeletons" story="components-skeletons--laser" index={10}>
             <div className="w-full max-w-xs space-y-3">
               <Skeleton variant="laser" className="h-4 w-full" />
               <Skeleton variant="bitmap" className="h-4 w-4/5" />
@@ -280,7 +290,7 @@ export function Kit() {
             </div>
           </KitCard>
 
-          <KitCard name="Tooltips" role="Feedback" slug="tooltip" story="components-tooltip--standard">
+          <KitCard name="Tooltips" role="Feedback" slug="tooltip" story="components-tooltip--standard" index={11}>
             <div className="flex flex-wrap justify-center gap-4 pt-10">
               <Tooltip content="Focus Mode" shortcut="F">
                 <Button variant="outline" size="sm" glitch={false}>Hover me</Button>
@@ -291,13 +301,13 @@ export function Kit() {
             </div>
           </KitCard>
 
-          <KitCard name="Table" role="Data" slug="table" story="components-table--invoices" wide>
+          <KitCard name="Table" role="Data" slug="table" story="components-table--invoices" wide index={12}>
             <div className="w-full">
               <Table<Row> title="Recent invoices" columns={COLUMNS} rows={ROWS} getRowId={(r) => r.id} searchable searchPlaceholder="Search invoices" selectable pageSize={3} />
             </div>
           </KitCard>
 
-          <KitCard name="Sliders" role="Media" slug="sliders" story="components-sliders--standard" wide>
+          <KitCard name="Sliders" role="Media" slug="sliders" story="components-sliders--standard" wide index={13}>
             <SliderPreview />
           </KitCard>
         </div>
