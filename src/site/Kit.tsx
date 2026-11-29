@@ -359,7 +359,7 @@ export function Kit() {
                 />
                 <NavbarItem label="Docs" href="#kit" onClick={(e) => e.preventDefault()} />
               </Navbar>
-              <p className="mt-24 text-center text-xs text-[#475569]">Hover “Menu” to open the panel</p>
+              <p className="mt-24 text-center text-xs text-[#475569]">Hover or tap “Menu” to open the panel</p>
             </div>
           </KitCard>
 
