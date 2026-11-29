@@ -177,10 +177,3 @@ export function SectionTitle({ id, title, children }: { id?: string; title: stri
   )
 }
 
-export function GradientIcon({ d }: { d: string }) {
-  return (
-    <span className="flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-[0_6px_14px_rgba(217,5,16,0.25)]" style={{ background: `linear-gradient(135deg, #f0525c, ${ACCENT})` }}>
-      <Icon d={d} size={26} />
-    </span>
-  )
-}
