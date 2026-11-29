@@ -1,11 +1,16 @@
 import type { Preview } from '@storybook/react-vite'
 import '../src/tailwind.css'
 import '../src/index.css'
+import { glixorTheme } from './glixorTheme'
 
 import { withThemeByClassName } from "@storybook/addon-themes";
 
 const preview: Preview = {
   parameters: {
+    docs: {
+      // Same Glixor theme for the autodocs / MDX pages
+      theme: glixorTheme,
+    },
     controls: {
       matchers: {
        color: /(background|color)$/i,
