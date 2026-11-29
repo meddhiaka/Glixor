@@ -22,7 +22,7 @@ type Story = StoryObj<typeof meta>
 function StandardDemo() {
   const [page, setPage] = useState(1)
   return (
-    <div className="w-[600px]">
+    <div className="w-full max-w-[600px]">
       <Pagination currentPage={page} totalPages={12} totalItems={120} pageSize={10} onPageChange={setPage} />
     </div>
   )
@@ -35,7 +35,7 @@ export const Standard: Story = {
 function MiddleOfRangeDemo() {
   const [page, setPage] = useState(6)
   return (
-    <div className="w-[600px]">
+    <div className="w-full max-w-[600px]">
       <Pagination currentPage={page} totalPages={20} totalItems={200} pageSize={10} onPageChange={setPage} />
     </div>
   )
@@ -65,7 +65,7 @@ export const JumpTo: Story = {
 
 export const LoadMore: Story = {
   render: () => (
-    <div className="w-96">
+    <div className="w-full max-w-sm">
       <PaginationLoadMore />
     </div>
   ),
@@ -73,7 +73,7 @@ export const LoadMore: Story = {
 
 export const LoadMoreLoading: Story = {
   render: () => (
-    <div className="w-96">
+    <div className="w-full max-w-sm">
       <PaginationLoadMore loading>Loading...</PaginationLoadMore>
     </div>
   ),

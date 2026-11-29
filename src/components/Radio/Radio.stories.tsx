@@ -49,7 +49,7 @@ export const WithoutGlitch: Story = { args: { glitch: false } }
 
 export const AllSizes: Story = {
   render: (args) => (
-    <div className="flex gap-12">
+    <div className="flex flex-wrap gap-x-12 gap-y-6">
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <RadioGroup key={size} {...args} label={`Size ${size}`} size={size}>
           <Radio value="daily" label="Once a day" />
@@ -73,7 +73,7 @@ export const WithDescriptions: Story = {
 export const Cards: Story = {
   args: { look: 'card', defaultValue: 'proxy' },
   render: (args) => (
-    <div className="w-96">
+    <div className="w-full max-w-sm">
       <RadioGroup {...args} label="Network mode">
         <Radio value="proxy" label="Proxy_Shield" description="Route traffic via external node" trailing="[ACTIVATE]" />
         <Radio value="direct" label="Direct_Link" description="Connect without relay" trailing="[ACTIVATE]" />

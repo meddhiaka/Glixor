@@ -85,7 +85,7 @@ export function Tooltip({
         <span
           id={id}
           role="tooltip"
-          className={`pointer-events-none absolute z-50 whitespace-nowrap ${SIDE_CLASSES[side]}`}
+          className={`pointer-events-none absolute z-50 w-max max-w-[min(20rem,calc(100vw-2rem))] ${SIDE_CLASSES[side]}`}
         >
           <span className="relative block">
             {/* Frame — this layer glitches in; the text above it stays perfectly static */}

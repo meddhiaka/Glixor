@@ -78,7 +78,7 @@ export function Progress({
   return (
     <div className={className} {...rest}>
       {(label || showValue) && (
-        <div className="mb-2 flex items-center justify-between font-mono text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">
+        <div className="mb-2 flex items-center justify-between gap-3 font-mono text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">
           <span id={labelId}>{label}</span>
           {showValue && !indeterminate && (
             <span className={complete ? 'text-brand-success' : 'text-slate-500 dark:text-slate-400'}>{Math.round(pct)}%</span>

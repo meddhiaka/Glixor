@@ -7,6 +7,15 @@ import { withThemeByClassName } from "@storybook/addon-themes";
 
 const preview: Preview = {
   parameters: {
+    // Toolbar presets for checking responsive behaviour. Desktop first, then tablet and phone.
+    viewport: {
+      options: {
+        desktop: { name: 'Desktop', styles: { width: '1440px', height: '900px' }, type: 'desktop' },
+        tablet: { name: 'Tablet', styles: { width: '768px', height: '1024px' }, type: 'tablet' },
+        mobile: { name: 'Mobile', styles: { width: '390px', height: '844px' }, type: 'mobile' },
+        smallMobile: { name: 'Small mobile', styles: { width: '320px', height: '568px' }, type: 'mobile' },
+      },
+    },
     docs: {
       // Same Glixor theme for the autodocs / MDX pages
       theme: glixorTheme,

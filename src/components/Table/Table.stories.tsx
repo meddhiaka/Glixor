@@ -55,9 +55,9 @@ const columns: TableColumn<Invoice>[] = [
 const meta = {
   title: 'Components/Table',
   component: Table<Invoice>,
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'padded' },
   tags: ['autodocs'],
-  decorators: [(Story) => <div className="w-[760px] max-w-full"><Story /></div>],
+  decorators: [(Story) => <div className="mx-auto w-full max-w-[760px]"><Story /></div>],
   args: {
     columns,
     rows: INVOICES,

@@ -75,6 +75,10 @@ Dark mode is class-based: add `class="dark"` to an ancestor (usually `<html>`). 
 | Documentation | Storybook |
 | Testing | Vitest + Playwright |
 
+## Responsive
+
+Every component is desktop first and works down to a 320px phone. Storybook has **Desktop, Tablet, Mobile and Small mobile** presets in the viewport toolbar. Navbar collapses to a menu button below `md` (768px), its mega-menu opens as an inline section, and Modal, Sidebar (overlay), Tooltip, Pagination and Table adapt to the screen instead of overflowing it. A script-free check you can repeat: open any story, pick a preset, and look for sideways scrolling.
+
 ## Foundations
 
 - Semantic color tokens (primary, secondary, alert, warning, success) with full light/dark support
@@ -98,7 +102,7 @@ Dark mode is class-based: add `class="dark"` to an ancestor (usually `<html>`). 
 | Tooltip | Glitch-in popover with shortcut chip, four sides, alert tone | ✅ | 🎥 _coming soon_ |
 | Progress | Bar and segmented fills, glitching head, indeterminate mode | ✅ | 🎥 _coming soon_ |
 | Sidebar | Glitch-in panel, sections, overlay mode | ✅ | 🎥 _coming soon_ |
-| Navbar | Glitch-in bar with full-width mega-menu panels | ✅ | 🎥 _coming soon_ |
+| Navbar | Glitch-in bar with full-width mega-menu panels and a collapsing mobile menu | ✅ | 🎥 _coming soon_ |
 | Table | Search, sort, selection, paging and expandable rows | ✅ | 🎥 _coming soon_ |
 | Form controls | Textarea, dropdown, checkbox, switch | 🚧 | — |
 
@@ -112,7 +116,7 @@ Shipped:
 Next:
 
 - Form controls: Textarea, Select (dropdown), Checkbox and Switch. Table carries a small checkbox of its own until the real one lands
-- Feedback and navigation: Toast, Tabs, Popover and a mobile layout for Navbar
+- Feedback and navigation: Toast, Tabs and Popover
 - A form field wrapper shared by every input, plus Avatar and Breadcrumb
 
 ## Getting started
