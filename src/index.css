@@ -1,5 +1,8 @@
 /* Storybook/global base — driven by the brand tokens and the `.dark` class (no OS media query). */
 html { font-family: theme('fontFamily.sans'); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 body {
   margin: 0;
   background-color: theme('colors.brand.light');
