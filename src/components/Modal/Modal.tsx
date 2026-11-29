@@ -146,7 +146,7 @@ export function Modal({
               aria-modal="true"
               aria-labelledby={title ? titleId : undefined}
               tabIndex={-1}
-              className={`animate-modal-enter relative z-10 flex w-full flex-col rounded-xl border-2 bg-white dark:bg-brand-darkSurface ${DIALOG_TONE_CLASSES[tone]}`}
+              className={`animate-modal-enter relative z-10 flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-y-auto rounded-xl border-2 bg-white dark:bg-brand-darkSurface ${DIALOG_TONE_CLASSES[tone]}`}
             >
               {title && (
                 <div className="flex items-center justify-between border-b border-slate-200 p-5 dark:border-slate-800">

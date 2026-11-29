@@ -117,7 +117,7 @@ export function Pagination({
         </div>
       )}
 
-      <nav className="flex items-center gap-2" aria-label="Pagination">
+      <nav className="flex flex-wrap items-center justify-center gap-2" aria-label="Pagination">
         <button
           type="button"
           disabled={currentPage <= 1}
@@ -193,14 +193,14 @@ export function PaginationStepper({
   return (
     <div
       className={[
-        'flex max-w-md items-center justify-between border-2 border-slate-900 bg-brand-lightSurface p-4 font-mono dark:border-white dark:bg-brand-darkSurface',
+        'flex max-w-md items-center justify-between gap-2 border-2 border-slate-900 bg-brand-lightSurface p-3 font-mono dark:border-white dark:bg-brand-darkSurface sm:p-4',
         className,
       ]
         .filter(Boolean)
         .join(' ')}
     >
       {glitch ? <CyberFx>{prev}</CyberFx> : prev}
-      <div className="px-4 text-xs font-bold uppercase tracking-widest text-slate-500">
+      <div className="px-1 text-center text-xs font-bold uppercase tracking-widest text-slate-500 sm:px-4">
         Page <span className="font-black text-slate-900 dark:text-white">{currentPage}</span> of {totalPages}
       </div>
       {glitch ? <CyberFx>{next}</CyberFx> : next}

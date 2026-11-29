@@ -72,7 +72,7 @@ export function Sidebar({
       style={style}
       className={[
         'relative flex flex-col border-2 border-slate-900 bg-white dark:border-white dark:bg-brand-darkSurface',
-        overlay ? `fixed inset-y-0 z-50 ${side === 'left' ? 'left-0' : 'right-0'}` : 'h-full',
+        overlay ? `fixed inset-y-0 z-50 max-w-[85vw] ${side === 'left' ? 'left-0' : 'right-0'}` : 'h-full',
         glitch ? (closing ? 'animate-sidebar-out' : 'animate-sidebar-in') : '',
         'motion-reduce:!animate-none',
         className,
