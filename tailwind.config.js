@@ -42,6 +42,8 @@ export default {
         'slice-magenta': 'sliceMagenta 0.35s infinite linear alternate-reverse',
         'modal-enter': 'modalGlitchIn 0.45s cubic-bezier(0.25, 1, 0.5, 1) forwards',
         'backdrop-enter': 'backdropFlicker 0.4s ease-out forwards',
+        'tooltip-frame': 'tooltipFrameGlitch 0.3s steps(6, end) 1',
+        'tooltip-text': 'tooltipText 0.18s ease-out 1',
         'radio-in': 'radioGlitchIn 0.4s steps(8, end) 1',
         'radio-out': 'radioGlitchOut 0.3s steps(6, end) 1 forwards',
         'radio-slice-cyan': 'radioSlice 0.4s linear 1 forwards',
