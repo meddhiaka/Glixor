@@ -13,6 +13,8 @@ const config: StorybookConfig = {
     "@storybook/addon-mcp",
     "@storybook/addon-themes"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // Serves /public (logo, favicon, brand logos) at the Storybook root, so the theme can use ./logo.png
+  "staticDirs": ["../public"]
 };
 export default config;
