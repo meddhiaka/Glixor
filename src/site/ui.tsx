@@ -99,7 +99,7 @@ type RevealState = 'hidden' | 'shown' | 'done'
  *   (which would otherwise trap tooltips and absolutely positioned panels inside a new stacking context).
  * - Reduced-motion users never see the hidden state.
  */
-export function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
+export function Reveal({ children, delay = 0, className = '', inert }: { children: ReactNode; delay?: number; className?: string; inert?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<RevealState>('hidden')
 
@@ -149,6 +149,7 @@ export function Reveal({ children, delay = 0, className = '' }: { children: Reac
   return (
     <div
       ref={ref}
+      inert={inert}
       style={state === 'shown' && delay ? { transitionDelay: `${delay}ms` } : undefined}
       onTransitionEnd={(e) => {
         if (state === 'shown' && e.target === e.currentTarget && e.propertyName === 'opacity') setState('done')
