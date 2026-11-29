@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Glitch Modals — Pure Visual Pre-Glitch</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#00f0ff',       
+              secondary: '#ff007f',     
+              alert: '#ff003c',         
+              dark: '#0a0b10',          
+              darkSurface: '#12141e',
+              light: '#ffffff',         
+              lightSurface: '#ffffff',
+            }
+          },
+          animation: {
+            'glitch-jitter': 'glitchJitter 0.25s infinite linear',
+            'glitch-stretch': 'glitchStretch 2s infinite ease-in-out alternate',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================
+       PHASE 1: PRE-MODAL GLOBAL SCREEN GLITCH (PURE VISUALS, NO TEXT)
+       ========================================================== */
+    
+    @keyframes screenTear {
+      0% { clip-path: inset(0 0 0 0); transform: translate(0,0) skewX(0); filter: invert(0); opacity: 1; }
+      10% { clip-path: inset(20% 0 60% 0); transform: translate(-20px, 10px) skewX(-10deg); background: rgba(0,240,255,0.2); }
+      20% { clip-path: inset(80% 0 5% 0); transform: translate(20px, -10px) skewX(10deg); filter: invert(1); }
+      30% { clip-path: inset(40% 0 40% 0); transform: translate(-10px, 20px) skewX(0); filter: invert(0); }
+      40% { clip-path: inset(10% 0 80% 0); transform: translate(15px, -5px); background: rgba(255,0,127,0.2); opacity: 0.8; }
+      50% { clip-path: inset(0 0 0 0); transform: translate(0,0); filter: invert(0); opacity: 1; }
+      60% { clip-path: inset(60% 0 20% 0); transform: translate(-15px, 5px) skewX(5deg); }
+      70% { clip-path: inset(30% 0 60% 0); transform: translate(10px, 10px); }
+      80% { clip-path: inset(85% 0 2% 0); transform: translate(-5px, -15px); filter: invert(1); }
+      90% { clip-path: inset(10% 0 70% 0); transform: translate(25px, 0); filter: invert(0); background: transparent; }
+      100% { clip-path: inset(0 0 0 0); transform: translate(0,0) skewX(0); opacity: 1; }
+    }
+
+    .animate-screen-tear {
+      animation: screenTear 0.3s infinite linear;
+    }
+    
+
+    /* ==========================================================
+       PHASE 2: MODAL ENTRANCE ANIMATION
+       ========================================================== */
+    
+    @keyframes modalGlitchIn {
+      0% {
+        transform: scaleX(3) scaleY(0.1) skewX(45deg);
+        opacity: 0;
+        filter: drop-shadow(-30px 0 0 #00f0ff) drop-shadow(30px 0 0 #ff007f);
+      }
+      20% {
+        transform: scaleX(0.5) scaleY(1.5) translate(-30px, 15px) skewX(-20deg);
+        opacity: 0.9;
+        filter: drop-shadow(20px 0 0 #ff007f) drop-shadow(-20px 0 0 #00f0ff);
+      }
+      40% {
+        transform: scaleX(1.3) scaleY(0.8) translate(15px, -10px) skewX(10deg);
+        filter: drop-shadow(-10px 0 0 #00f0ff);
+      }
+      60% {
+        transform: scaleX(0.9) scaleY(1.1) translate(-5px, 5px);
+        filter: drop-shadow(0 0 0 transparent);
+      }
+      80% {
+        transform: scaleX(1.05) scaleY(0.95);
+      }
+      100% {
+        transform: scaleX(1) scaleY(1) translate(0, 0) skewX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes backdropFlicker {
+      0% { opacity: 0; backdrop-filter: blur(0px); }
+      15% { opacity: 0.9; backdrop-filter: blur(12px); background-color: rgba(0, 240, 255, 0.1); }
+      30% { opacity: 0.3; backdrop-filter: blur(2px); background-color: rgba(255, 0, 127, 0.1); }
+      45% { opacity: 1; backdrop-filter: blur(6px); background-color: rgba(0, 0, 0, 0.6); }
+      100% { opacity: 1; backdrop-filter: blur(6px); background-color: rgba(0, 0, 0, 0.6); }
+    }
+
+    .animate-modal-enter {
+      animation: modalGlitchIn 0.45s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+    .animate-backdrop-enter {
+      animation: backdropFlicker 0.4s ease-out forwards;
+    }
+
+
+    /* ==========================================================
+       UNIVERSAL GLITCH SYSTEM (BORDERS, INPUTS, BUTTONS)
+       ========================================================== */
+
+    @keyframes glitchJitter {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-3px, 1.5px); }
+      50% { transform: translate(3px, -1.5px); }
+      75% { transform: translate(-2px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    @keyframes glitchStretch {
+      0% { transform: scaleX(1) translateX(0); }
+      50% { transform: scaleX(1.35) translateX(-6px); }
+      100% { transform: scaleX(1) translateX(0); }
+    }
+
+    .cyber-fx { position: relative; }
+
+    /* Top Cyan Bar */
+    .cyber-bar-top {
+      position: absolute; top: -2px; right: 1.5rem; height: 2px; width: 3.5rem;
+      background-color: #00f0ff; pointer-events: none; z-index: 20; transition: all 0.3s;
+    }
+    .cyber-fx:hover > .cyber-bar-top, .cyber-fx:focus-within > .cyber-bar-top {
+      width: 7.5rem; animation: glitchStretch 1.4s infinite ease-in-out;
+    }
+
+    /* Bottom Magenta Bar */
+    .cyber-bar-bottom {
+      position: absolute; bottom: -2px; left: 1.5rem; height: 2.5px; width: 4rem;
+      background-color: #ff007f; pointer-events: none; z-index: 20; transition: all 0.3s;
+    }
+    .cyber-fx:hover > .cyber-bar-bottom, .cyber-fx:focus-within > .cyber-bar-bottom {
+      width: 8.5rem; animation: glitchStretch 1.8s infinite ease-in-out reverse;
+    }
+
+    /* Side Pips */
+    .cyber-pip-left {
+      position: absolute; top: 50%; left: -5px; transform: translateY(-50%); width: 4px; height: 10px;
+      background-color: #ff007f; pointer-events: none; z-index: 20; transition: transform 0.2s ease;
+    }
+    .cyber-fx:hover > .cyber-pip-left, .cyber-fx:focus-within > .cyber-pip-left { transform: translateY(-50%) scaleY(1.5); }
+
+    .cyber-pip-right {
+      position: absolute; top: 30%; right: -5px; width: 4px; height: 8px;
+      background-color: #00f0ff; pointer-events: none; z-index: 20; transition: transform 0.2s ease;
+    }
+    .cyber-fx:hover > .cyber-pip-right, .cyber-fx:focus-within > .cyber-pip-right { transform: scaleY(1.6); }
+
+    /* Chromatic Aberration Layers */
+    .chromatic-cyan {
+      position: absolute; inset: 0; border: 2px solid #00f0ff; pointer-events: none; opacity: 0; transform: translate(-2px, 1px); z-index: 0; border-radius: inherit;
+    }
+    .chromatic-magenta {
+      position: absolute; inset: 0; border: 2px solid #ff007f; pointer-events: none; opacity: 0; transform: translate(2px, -1px); z-index: 0; border-radius: inherit;
+    }
+    .cyber-fx:hover > .chromatic-cyan, .cyber-fx:focus-within > .chromatic-cyan {
+      opacity: 0.85; animation: glitchJitter 0.25s infinite linear;
+    }
+    .cyber-fx:hover > .chromatic-magenta, .cyber-fx:focus-within > .chromatic-magenta {
+      opacity: 0.85; animation: glitchJitter 0.25s infinite linear reverse;
+    }
+  </style>
+</head>
+
+<body class="bg-brand-light dark:bg-brand-dark text-slate-900 dark:text-white font-sans antialiased p-6 sm:p-12 max-w-5xl mx-auto space-y-16 transition-colors duration-200">
+
+  <!-- ==============================================================
+       PHASE 1: GLOBAL PRE-MODAL GLITCH OVERLAY (NO TEXT)
+       ============================================================== -->
+  <div id="global-glitch-overlay" class="fixed inset-0 z-[9999] hidden items-center justify-center pointer-events-none">
+    
+    <!-- Screen Tearing Container -->
+    <div class="absolute inset-0 bg-slate-900/90 dark:bg-brand-dark/95 animate-screen-tear flex flex-col items-center justify-center">
+      
+      <!-- Random Background Glitch Bars for Visual Tear -->
+      <div class="absolute top-[20%] left-0 w-full h-4 bg-brand-primary/50 mix-blend-overlay"></div>
+      <div class="absolute top-[70%] left-0 w-full h-8 bg-brand-secondary/50 mix-blend-overlay"></div>
+      <div class="absolute top-[40%] right-0 w-[50%] h-1 bg-white"></div>
+      <div class="absolute top-[10%] left-[20%] w-[30%] h-2 bg-brand-primary mix-blend-overlay"></div>
+      <div class="absolute bottom-[20%] right-[10%] w-[40%] h-3 bg-brand-secondary mix-blend-overlay"></div>
+
+    </div>
+  </div>
+
+
+  <!-- ==============================================================
+       PAGE HEADER & THEME SWITCHER
+       ============================================================== -->
+  <header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 font-mono">
+    <div>
+      <h1 class="text-xl font-black uppercase tracking-widest flex items-center gap-2">
+        <span class="w-2.5 h-2.5 bg-brand-primary inline-block"></span>
+        CYBER_MODALS
+      </h1>
+      <p class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider mt-0.5">
+        1.5s Pure Visual Tear + Modal Appearance
+      </p>
+    </div>
+
+    <button id="themeToggle" class="px-3.5 py-1.5 border-2 border-slate-900 dark:border-white text-xs font-black uppercase tracking-wider hover:border-brand-primary hover:text-brand-primary transition-all">
+      <span class="dark:hidden">☀️ LIGHT MODE</span>
+      <span class="hidden dark:inline text-brand-primary">🌙 DARK MODE</span>
+    </button>
+  </header>
+
+
+  <!-- ==============================================================
+       TRIGGER BUTTONS (USING REUSED CYBER-FX)
+       ============================================================== -->
+  <section class="flex flex-wrap gap-6 items-center">
+    
+    <!-- Open Standard Modal -->
+    <div class="cyber-fx inline-block">
+      <span class="cyber-bar-top"></span><span class="cyber-bar-bottom"></span>
+      <span class="cyber-pip-left"></span><span class="cyber-pip-right"></span>
+      <div class="chromatic-cyan"></div><div class="chromatic-magenta"></div>
+
+      <button onclick="triggerGlitchSequence('modal-standard')" class="relative z-10 px-6 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-black font-mono text-xs uppercase tracking-widest border-2 border-slate-900 dark:border-white hover:brightness-110 transition-all">
+        Standard Modal
+      </button>
+    </div>
+
+    <!-- Open Form Modal -->
+    <div class="cyber-fx inline-block">
+      <span class="cyber-bar-top"></span><span class="cyber-bar-bottom"></span>
+      <span class="cyber-pip-left"></span><span class="cyber-pip-right"></span>
+      <div class="chromatic-cyan"></div><div class="chromatic-magenta"></div>
+
+      <button onclick="triggerGlitchSequence('modal-form')" class="relative z-10 px-6 py-3 bg-brand-primary text-slate-950 font-black font-mono text-xs uppercase tracking-widest border-2 border-slate-900 dark:border-white hover:brightness-110 transition-all">
+        Form Modal
+      </button>
+    </div>
+
+    <!-- Open Alert Modal -->
+    <div class="cyber-fx inline-block">
+      <span class="cyber-bar-top !bg-brand-alert"></span><span class="cyber-bar-bottom !bg-brand-secondary"></span>
+      <span class="cyber-pip-left !bg-brand-alert"></span><span class="cyber-pip-right !bg-brand-secondary"></span>
+      
+      <button onclick="triggerGlitchSequence('modal-alert')" class="relative z-10 px-6 py-3 bg-transparent text-brand-alert border-2 border-brand-alert font-black font-mono text-xs uppercase tracking-widest hover:bg-brand-alert/10 transition-all">
+        ⚠ Danger Modal
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- ==============================================================
+       PHASE 2: THE ACTUAL MODALS (HIDDEN UNTIL GLITCH FINISHES)
+       ============================================================== -->
+
+  <!-- MODAL 1: STANDARD CONFIRMATION -->
+  <div id="modal-standard" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div class="absolute inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm opacity-0 transition-opacity" onclick="closeModal('modal-standard')"></div>
+
+    <div class="cyber-fx w-full max-w-lg rounded-xl opacity-0 transform-gpu relative z-10">
+      <span class="cyber-bar-top !w-24"></span><span class="cyber-bar-bottom !w-32"></span>
+      <span class="cyber-pip-left"></span><span class="cyber-pip-right"></span>
+      <div class="chromatic-cyan"></div><div class="chromatic-magenta"></div>
+
+      <div class="relative z-10 bg-white dark:bg-brand-darkSurface border-2 border-slate-900 dark:border-white rounded-xl shadow-2xl flex flex-col">
+        <div class="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800">
+          <h2 class="text-lg font-bold">System Update Available</h2>
+          <button onclick="closeModal('modal-standard')" class="text-slate-400 hover:text-brand-secondary transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div class="p-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p>A new firmware version <span class="font-mono text-brand-primary font-bold">v3.1.4</span> is ready to be installed. This update contains critical stability improvements for your neural link connection.</p>
+        </div>
+        <div class="p-5 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-4 bg-slate-50 dark:bg-slate-900/50 rounded-b-xl">
+          <button onclick="closeModal('modal-standard')" class="px-5 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Cancel</button>
+          <div class="cyber-fx">
+            <span class="cyber-bar-top"></span><span class="cyber-bar-bottom"></span>
+            <div class="chromatic-cyan"></div><div class="chromatic-magenta"></div>
+            <button onclick="closeModal('modal-standard')" class="relative z-10 px-6 py-2 bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold font-mono text-xs uppercase tracking-widest border-2 border-slate-900 dark:border-white hover:brightness-110">
+              Initialize
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL 2: INPUT FORM MODAL -->
+  <div id="modal-form" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div class="absolute inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm opacity-0 transition-opacity" onclick="closeModal('modal-form')"></div>
+
+    <div class="cyber-fx w-full max-w-md rounded-xl opacity-0 transform-gpu relative z-10">
+      <span class="cyber-bar-top !w-16"></span><span class="cyber-bar-bottom !w-24"></span>
+      <span class="cyber-pip-left"></span><span class="cyber-pip-right"></span>
+      <div class="chromatic-cyan"></div><div class="chromatic-magenta"></div>
+
+      <div class="relative z-10 bg-white dark:bg-brand-darkSurface border-2 border-slate-900 dark:border-white rounded-xl shadow-2xl flex flex-col">
+        <div class="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800">
+          <h2 class="text-lg font-bold flex items-center gap-2"><span class="w-2 h-2 bg-brand-primary"></span> Configure Node</h2>
+          <button onclick="closeModal('modal-form')" class="text-slate-400 hover:text-brand-secondary transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        
+        <div class="p-6 space-y-5">
+          <!-- Cyber Input -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Node Alias</label>
+            <div class="cyber-fx">
+              <span class="cyber-bar-top"></span><span class="cyber-bar-bottom"></span>
+              <span class="cyber-pip-left"></span><span class="cyber-pip-right"></span>
+              <div class="chromatic-cyan"></div><div class="chromatic-magenta"></div>
+              <div class="relative z-10 border-2 border-slate-900 dark:border-white focus-within:border-brand-primary bg-transparent transition-colors">
+                <input type="text" placeholder="e.g. Alpha-Sector" class="w-full px-4 py-2.5 bg-transparent text-sm font-bold font-mono text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none tracking-wider" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Access Key</label>
+            <div class="cyber-fx">
+              <span class="cyber-bar-top"></span><span class="cyber-bar-bottom"></span>
+              <span class="cyber-pip-left"></span><span class="cyber-pip-right"></span>
+              <div class="chromatic-cyan"></div><div class="chromatic-magenta"></div>
+              <div class="relative z-10 border-2 border-slate-900 dark:border-white focus-within:border-brand-primary bg-transparent transition-colors">
+                <input type="password" placeholder="••••••••" class="w-full px-4 py-2.5 bg-transparent text-sm font-bold font-mono text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none tracking-wider" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-3 bg-slate-50 dark:bg-slate-900/50 rounded-b-xl">
+          <button onclick="closeModal('modal-form')" class="px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Cancel</button>
+          <div class="cyber-fx">
+            <span class="cyber-bar-top"></span><span class="cyber-bar-bottom"></span>
+            <div class="chromatic-cyan"></div><div class="chromatic-magenta"></div>
+            <button onclick="closeModal('modal-form')" class="relative z-10 px-6 py-2 bg-brand-primary text-slate-950 font-black font-mono text-xs uppercase tracking-widest border-2 border-slate-900 dark:border-white hover:brightness-105">
+              Save Params
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL 3: DANGER / DESTRUCTIVE MODAL -->
+  <div id="modal-alert" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div class="absolute inset-0 bg-slate-900/70 dark:bg-black/90 backdrop-blur-sm opacity-0 transition-opacity" onclick="closeModal('modal-alert')"></div>
+
+    <div class="cyber-fx w-full max-w-sm rounded-xl opacity-0 transform-gpu relative z-10">
+      <span class="cyber-bar-top !bg-brand-alert !w-24"></span><span class="cyber-bar-bottom !bg-brand-secondary !w-28"></span>
+      <span class="cyber-pip-left !bg-brand-alert"></span><span class="cyber-pip-right !bg-brand-secondary"></span>
+      <div class="chromatic-cyan !border-brand-alert"></div><div class="chromatic-magenta !border-brand-secondary"></div>
+
+      <div class="relative z-10 bg-white dark:bg-brand-darkSurface border-2 border-brand-alert rounded-xl shadow-[0_0_30px_rgba(255,0,60,0.15)] flex flex-col text-center">
+        <div class="p-6 space-y-4">
+          <div class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-500/20 text-brand-alert flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Purge Core Data?</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">This action is irreversible. All cached memory and neural link protocols will be destroyed.</p>
+          </div>
+        </div>
+
+        <div class="p-4 flex flex-col gap-3 bg-slate-50 dark:bg-slate-900/50 rounded-b-xl border-t border-slate-200 dark:border-slate-800">
+          <div class="cyber-fx w-full">
+            <span class="cyber-bar-top !bg-brand-alert"></span><span class="cyber-bar-bottom !bg-brand-secondary"></span>
+            <div class="chromatic-cyan !border-brand-alert"></div><div class="chromatic-magenta !border-brand-secondary"></div>
+            <button onclick="closeModal('modal-alert')" class="relative z-10 w-full px-6 py-2.5 bg-brand-alert text-white font-black font-mono text-xs uppercase tracking-widest border-2 border-brand-alert hover:bg-red-600 transition-colors">
+              Yes, Purge Data
+            </button>
+          </div>
+          <button onclick="closeModal('modal-alert')" class="px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+            Cancel Process
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==============================================================
+       JAVASCRIPT FOR GLITCH ORCHESTRATION & THEME
+       ============================================================== -->
+  <script>
+    let isGlitching = false;
+
+    // 1. Trigger Global Pre-Glitch Screen
+    function triggerGlitchSequence(modalId) {
+      if (isGlitching) return; // Prevent spam clicks
+      isGlitching = true;
+
+      const overlay = document.getElementById('global-glitch-overlay');
+      
+      // Show pure visual glitch screen (No Text)
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+
+      // Wait 1.5 Seconds, then hide glitch and open modal
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        
+        openActualModal(modalId);
+        isGlitching = false;
+      }, 1500); // 1.5 seconds glitch duration
+    }
+
+    // 2. Open Actual Modal with Glitch Entrance Animation
+    function openActualModal(modalId) {
+      const modal = document.getElementById(modalId);
+      const backdrop = modal.children[0];
+      const dialog = modal.children[1];
+      
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      
+      backdrop.classList.add('animate-backdrop-enter');
+      dialog.classList.add('animate-modal-enter');
+    }
+
+    // 3. Close Modal
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      const backdrop = modal.children[0];
+      const dialog = modal.children[1];
+      
+      backdrop.classList.remove('animate-backdrop-enter');
+      dialog.classList.remove('animate-modal-enter');
+      
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 4. Theme Toggle Logic
+    const themeBtn = document.getElementById('themeToggle');
+    const htmlTag = document.documentElement;
+
+    themeBtn.addEventListener('click', () => {
+      if (htmlTag.classList.contains('dark')) {
+        htmlTag.classList.remove('dark');
+        htmlTag.classList.add('light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        htmlTag.classList.remove('light');
+        htmlTag.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlTag.classList.remove('light');
+      htmlTag.classList.add('dark');
+    }
+  </script>
+
+</body>
+</html>

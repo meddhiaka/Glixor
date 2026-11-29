@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Glitch Buttons — Unified Primary & Secondary</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            brand: {
+              primary: '#00f0ff',       /* Electric Cyan */
+              secondary: '#ff007f',     /* Electric Magenta */
+              dark: '#0a0b10',          /* Background Dark */
+              light: '#ffffff',         /* Background Light */
+              surfaceDark: '#12141e',
+              surfaceLight: '#f4f6fb',
+            }
+          },
+          animation: {
+            'glitch-fast': 'glitchAnim 1.4s infinite linear alternate-reverse',
+            'glitch-slow': 'glitchAnim 2.6s infinite linear alternate-reverse',
+            'scanline': 'scanline 1.8s linear infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================
+       GEOMETRIC CLIP-PATHS & GLITCH ANIMATIONS
+       ========================================================== */
+    .clip-chamfer {
+      clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+    }
+    .clip-chamfer-tl-br {
+      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    }
+    .clip-tag {
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+    }
+
+    @keyframes glitchAnim {
+      0% { clip-path: inset(20% 0 50% 0); transform: translate(-2px, 1px); }
+      25% { clip-path: inset(80% 0 10% 0); transform: translate(2px, -1px); }
+      50% { clip-path: inset(40% 0 30% 0); transform: translate(-3px, 2px); }
+      75% { clip-path: inset(10% 0 85% 0); transform: translate(3px, -2px); }
+      100% { clip-path: inset(60% 0 15% 0); transform: translate(1px, 2px); }
+    }
+
+    /* Text RGB Aberration Split (Primary Cyan + Secondary Magenta) */
+    .glitch-text {
+      position: relative;
+      display: inline-block;
+    }
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .group:hover .glitch-text::before,
+    .glitch-active .glitch-text::before {
+      left: -2px;
+      text-shadow: -2px 0 #00f0ff;
+      animation: glitchAnim 1.8s infinite linear alternate-reverse;
+    }
+    .group:hover .glitch-text::after,
+    .glitch-active .glitch-text::after {
+      left: 2px;
+      text-shadow: 2px 0 #ff007f;
+      animation: glitchAnim 1.4s infinite linear alternate-reverse;
+    }
+
+    /* Scanline Laser Sweep */
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(1000%); }
+    }
+
+    /* Striped Disabled Pattern */
+    .bg-striped {
+      background-size: 10px 10px;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.08),
+        rgba(0, 0, 0, 0.08) 5px,
+        transparent 5px,
+        transparent 10px
+      );
+    }
+    .dark .bg-striped {
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.08) 5px,
+        transparent 5px,
+        transparent 10px
+      );
+    }
+  </style>
+</head>
+
+<body class="bg-brand-light dark:bg-brand-dark text-slate-900 dark:text-white font-mono antialiased p-6 sm:p-12 max-w-5xl mx-auto space-y-12 transition-colors duration-200">
+
+  <!-- ==============================================================
+       HEADER & THEME SWITCHER (PRIMARY & SECONDARY PREVIEW)
+       ============================================================== -->
+  <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-900 dark:border-white pb-6">
+    <div>
+      <h1 class="text-xl sm:text-2xl font-black uppercase tracking-widest flex items-center gap-2">
+        <span class="w-3 h-3 bg-brand-primary"></span>
+        <span>CYBER_BUTTONS // SYSTEM</span>
+      </h1>
+      <div class="flex items-center gap-4 mt-2 text-xs font-bold uppercase tracking-wider">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-brand-primary inline-block"></span> Primary: #00f0ff</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-brand-secondary inline-block"></span> Secondary: #ff007f</span>
+      </div>
+    </div>
+
+    <!-- Mode Toggle Button -->
+    <button id="themeToggle" class="px-4 py-2 border-2 border-slate-900 dark:border-white font-black text-xs uppercase tracking-wider hover:bg-brand-primary hover:text-slate-950 hover:border-brand-primary transition-all">
+      <span class="dark:hidden">☀️ SWITCH TO DARK</span>
+      <span class="hidden dark:inline">🌙 SWITCH TO LIGHT</span>
+    </button>
+  </div>
+
+
+  <!-- ==============================================================
+       01. ANIMATED & RGB SPLIT (PRIMARY & SECONDARY DUO)
+       ============================================================== -->
+  <section class="space-y-4">
+    <h2 class="text-xs font-black uppercase tracking-widest text-brand-secondary border-l-2 border-brand-secondary pl-2">
+      01. Animated & RGB Split (Continuous & Hover)
+    </h2>
+    
+    <div class="flex flex-wrap items-center gap-4">
+      
+      <!-- 1. Continuous RGB Loop -->
+      <button class="relative px-6 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-black text-xs uppercase tracking-widest">
+        <span class="absolute inset-0 bg-brand-primary opacity-75 animate-glitch-fast -z-10"></span>
+        <span class="absolute inset-0 bg-brand-secondary opacity-75 animate-glitch-slow -z-10"></span>
+        <span class="glitch-text glitch-active" data-text="CONTINUOUS_LOOP">CONTINUOUS_LOOP</span>
+      </button>
+
+      <!-- 2. Hover Chamfer RGB Slice -->
+      <button class="relative group px-6 py-3 bg-brand-primary text-slate-950 font-black text-xs uppercase tracking-widest clip-chamfer-tl-br transition-transform active:translate-y-0.5">
+        <div class="absolute inset-0 bg-brand-secondary -z-10 clip-chamfer-tl-br group-hover:-translate-x-1.5 group-hover:translate-y-1 transition-transform"></div>
+        <span class="glitch-text" data-text="HOVER_DISPLACE">HOVER_DISPLACE &rarr;</span>
+      </button>
+
+      <!-- 3. Shifting Secondary Pill with Primary Dot -->
+      <button class="relative group px-6 py-3 rounded-full border-2 border-slate-900 dark:border-white text-slate-900 dark:text-white font-black text-xs uppercase tracking-widest overflow-hidden transition-all">
+        <span class="absolute inset-0 bg-brand-secondary translate-y-full group-hover:translate-y-0 transition-transform duration-200 ease-out"></span>
+        <span class="relative z-10 group-hover:text-white transition-colors flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-primary"></span>
+          SLIDE_SECONDARY
+        </span>
+      </button>
+
+      <!-- 4. Scanline Laser Sweep -->
+      <button class="relative group px-6 py-3 bg-transparent border-2 border-brand-secondary text-brand-secondary dark:text-white font-bold text-xs uppercase tracking-widest overflow-hidden hover:bg-brand-secondary/10 transition-colors">
+        <span class="absolute inset-0 w-full h-0.5 bg-brand-secondary shadow-[0_0_8px_#ff007f] -translate-y-full group-hover:animate-scanline"></span>
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 bg-brand-secondary animate-ping"></span>
+          LASER_SWEEP
+        </span>
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       02. GEOMETRIC & CUT-CORNER BUTTONS (STATIC)
+       ============================================================== -->
+  <section class="space-y-4">
+    <h2 class="text-xs font-black uppercase tracking-widest text-brand-primary border-l-2 border-brand-primary pl-2">
+      02. Geometric & Chamfer Cuts (Static Precision)
+    </h2>
+    
+    <div class="flex flex-wrap items-center gap-4">
+
+      <!-- 1. Double Chamfer Box (Primary Accent) -->
+      <button class="px-6 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-black text-xs uppercase tracking-widest clip-chamfer hover:bg-brand-primary hover:text-slate-950 transition-colors">
+        <span class="text-[9px] text-brand-primary dark:text-brand-secondary block tracking-tight leading-none mb-0.5">// PROTO_01</span>
+        CHAMFER_BOX
+      </button>
+
+      <!-- 2. Secondary Solid Cyber Tag -->
+      <button class="px-7 py-3 bg-brand-secondary text-white font-black text-xs uppercase tracking-widest clip-tag hover:opacity-90 transition-opacity">
+        SECONDARY_TAG &gt;
+      </button>
+
+      <!-- 3. Primary Solid High-Contrast -->
+      <button class="px-6 py-3 bg-brand-primary text-slate-950 font-black text-xs uppercase tracking-widest border-2 border-slate-900 dark:border-white hover:brightness-105 transition-all">
+        PRIMARY_SOLID
+      </button>
+
+      <!-- 4. Asymmetric Primary/Secondary Border -->
+      <button class="px-6 py-3 bg-transparent border-l-4 border-r-2 border-y border-l-brand-primary border-r-brand-secondary border-y-slate-900 dark:border-y-white font-bold text-xs uppercase tracking-widest hover:bg-brand-primary/10 transition-colors">
+        <span class="text-slate-400 mr-1">01/</span>DATA_SPLIT
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       03. SEGMENTED HUD BORDERS & FLOATING TICKS (IMAGE 1 & 2)
+       ============================================================== -->
+  <section class="space-y-4">
+    <h2 class="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white border-l-2 border-slate-900 dark:border-white pl-2">
+      03. Segmented HUD Borders & Floating Ticks
+    </h2>
+    
+    <div class="flex flex-wrap items-center gap-4">
+
+      <!-- 1. Floating Primary/Secondary Ticks -->
+      <button class="relative px-6 py-3 bg-transparent border-2 border-slate-900 dark:border-white font-bold text-xs uppercase tracking-widest hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors">
+        <span class="absolute -top-1 right-2 w-4 h-1 bg-brand-primary"></span>
+        <span class="absolute top-2 -left-1.5 w-1 h-3 bg-brand-secondary"></span>
+        <span class="absolute -bottom-1 left-3 w-6 h-1 bg-brand-primary"></span>
+        <span class="absolute bottom-1 -right-1.5 w-1 h-4 bg-brand-secondary"></span>
+        
+        <span class="text-brand-secondary mr-1">[+]</span> TICK_FRAME
+      </button>
+
+      <!-- 2. HUD Bracket Corners -->
+      <button class="relative px-7 py-3 bg-transparent text-slate-900 dark:text-white font-black text-xs uppercase tracking-widest border-x-2 border-slate-900 dark:border-white hover:border-brand-primary transition-colors">
+        <span class="absolute top-0 left-0 w-2 h-0.5 bg-brand-primary"></span>
+        <span class="absolute top-0 right-0 w-2 h-0.5 bg-brand-secondary"></span>
+        <span class="absolute bottom-0 left-0 w-2 h-0.5 bg-brand-secondary"></span>
+        <span class="absolute bottom-0 right-0 w-2 h-0.5 bg-brand-primary"></span>
+        HUD_BRACKETS
+      </button>
+
+      <!-- 3. Dual Offset Chromatic Box -->
+      <button class="relative group px-6 py-3 bg-transparent border-2 border-slate-900 dark:border-white font-black text-xs uppercase tracking-widest">
+        <div class="absolute -inset-1 border border-brand-primary -z-10 group-hover:-translate-x-1 group-hover:-translate-y-1 transition-transform"></div>
+        <div class="absolute -inset-1 border border-brand-secondary -z-20 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform"></div>
+        DOUBLE_OFFSET
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       04. FUNCTIONAL STATES (LOADING, ACTIVE, DISABLED, ALERT)
+       ============================================================== -->
+  <section class="space-y-4">
+    <h2 class="text-xs font-black uppercase tracking-widest text-brand-secondary border-l-2 border-brand-secondary pl-2">
+      04. Functional States (Loading, Verified, Alert, Disabled)
+    </h2>
+    
+    <div class="flex flex-wrap items-center gap-4">
+
+      <!-- 1. Loading / Decrypting with Primary Progress Bar -->
+      <button class="relative px-6 py-3 bg-slate-900 dark:bg-black text-white font-bold text-xs uppercase tracking-widest overflow-hidden border border-brand-primary">
+        <div class="absolute bottom-0 left-0 h-1 bg-brand-primary w-2/3 animate-pulse"></div>
+        <div class="flex items-center gap-2">
+          <svg class="animate-spin h-3.5 w-3.5 text-brand-primary" viewBox="0 0 24 24" fill="none">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+          <span class="text-brand-primary">DECRYPTING...</span>
+        </div>
+      </button>
+
+      <!-- 2. Verified Primary State -->
+      <button class="px-6 py-3 bg-transparent border-2 border-brand-primary text-slate-900 dark:text-brand-primary hover:bg-brand-primary hover:text-slate-950 font-black text-xs uppercase tracking-widest transition-colors">
+        ✓ PRIMARY_VERIFIED
+      </button>
+
+      <!-- 3. Alert / Purge Secondary State -->
+      <button class="px-6 py-3 bg-brand-secondary text-white font-black text-xs uppercase tracking-widest clip-chamfer hover:opacity-90 transition-opacity">
+        ⚠ SECONDARY_ALERT
+      </button>
+
+      <!-- 4. Disabled Signal with Secondary Strike -->
+      <button disabled class="relative px-6 py-3 bg-slate-100 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-800 text-slate-400 dark:text-slate-600 font-bold text-xs uppercase tracking-widest cursor-not-allowed bg-striped select-none">
+        <span class="line-through decoration-brand-secondary decoration-2">SIGNAL_OFFLINE</span>
+        <span class="absolute -top-2 right-2 bg-slate-200 dark:bg-slate-800 text-[8px] px-1 text-slate-500 font-mono">[DISABLED]</span>
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       05. SCALE HIERARCHY & ICON BUTTONS
+       ============================================================== -->
+  <section class="space-y-4">
+    <h2 class="text-xs font-black uppercase tracking-widest text-brand-primary border-l-2 border-brand-primary pl-2">
+      05. Scale Hierarchy & Micro Action Icons
+    </h2>
+    
+    <div class="flex flex-wrap items-center gap-4">
+
+      <!-- Hero XL CTA -->
+      <button class="relative px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-black text-sm uppercase tracking-widest clip-chamfer-tl-br hover:shadow-[0_0_15px_#00f0ff] transition-shadow">
+        <span class="absolute top-0 right-3 w-4 h-1 bg-brand-primary"></span>
+        <span class="absolute bottom-0 left-3 w-4 h-1 bg-brand-secondary"></span>
+        EXECUTE_PROTOCOL &gt;&gt;
+      </button>
+
+      <!-- Standard MD -->
+      <button class="px-5 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-black text-xs uppercase tracking-widest hover:bg-brand-primary hover:text-slate-950 transition-colors">
+        STANDARD_BTN
+      </button>
+
+      <!-- Small Tag SM -->
+      <button class="px-3 py-1.5 border border-slate-900 dark:border-white text-[11px] font-bold uppercase tracking-wider hover:border-brand-primary hover:text-brand-primary transition-colors">
+        TAG_SM
+      </button>
+
+      <!-- Square Icon Button (Primary & Secondary Ticks) -->
+      <button title="Refresh" class="relative w-10 h-10 border-2 border-slate-900 dark:border-white text-slate-900 dark:text-white hover:border-brand-primary hover:text-brand-primary transition-colors flex items-center justify-center font-bold">
+        <span class="absolute -top-1 -right-1 w-1.5 h-1.5 bg-brand-secondary"></span>
+        <span class="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-brand-primary"></span>
+        ↻
+      </button>
+
+      <!-- Chamfer Icon Button (Secondary Hover) -->
+      <button title="Settings" class="w-10 h-10 bg-slate-900 dark:bg-white text-white dark:text-slate-950 clip-chamfer hover:bg-brand-secondary hover:text-white transition-colors flex items-center justify-center text-sm font-black">
+        ⚙
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- ==============================================================
+       LIGHT / DARK TOGGLE SCRIPT
+       ============================================================== -->
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    const htmlTag = document.documentElement;
+
+    themeBtn.addEventListener('click', () => {
+      if (htmlTag.classList.contains('dark')) {
+        htmlTag.classList.remove('dark');
+        htmlTag.classList.add('light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        htmlTag.classList.remove('light');
+        htmlTag.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlTag.classList.remove('light');
+      htmlTag.classList.add('dark');
+    }
+  </script>
+
+</body>
+</html>
