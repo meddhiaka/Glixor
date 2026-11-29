@@ -1,0 +1,28 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { CyberFx } from '../components/CyberFx';
+
+<Meta title="Foundations/Glitch Engine" />
+
+# The `.cyber-fx` Glitch Engine
+
+Wraps interactive components. Six decorative layers (top bar, bottom bar, two pips, two chromatic layers) sit behind the content; glitch effects stay on frames and never touch text.
+
+```tsx
+import { CyberFx } from '../components/CyberFx'
+
+<CyberFx tone="alert" active disabled>…</CyberFx>
+```
+
+| Prop | Values | Effect |
+| :-- | :-- | :-- |
+| `tone` | `default` · `alert` · `hazard` | default: cyan/magenta on hover. alert: persistent crimson. hazard: yellow/crimson on hover. |
+| `active` | boolean | Keeps the effect on (e.g. current page). |
+| `disabled` | boolean | Suppresses all effects. |
+
+<div className="flex flex-wrap gap-8 p-8">
+  {['default', 'alert', 'hazard'].map((tone) => (
+    <CyberFx key={tone} tone={tone}>
+      <span className="relative z-10 border-2 border-slate-900 bg-white px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider dark:border-white dark:bg-brand-darkSurface dark:text-white">{tone}</span>
+    </CyberFx>
+  ))}
+</div>

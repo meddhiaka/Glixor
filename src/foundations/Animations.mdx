@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Animations" />
+
+# Animation Suite
+
+Defined in `tailwind.config.js` (`animation`) with keyframes in `src/tailwind.css`.
+
+| Utility | Keyframes | Use |
+| :-- | :-- | :-- |
+| `animate-glitch-jitter` | glitchJitter | Chromatic layer displacement |
+| `animate-glitch-stretch` | glitchStretch | Overshoot bars |
+| `animate-scanline` | scanline | HUD sweep beam |
+| `animate-screen-tear` | screenTear | Modal phase 1 |
+| `animate-slice-cyan` / `animate-slice-magenta` | sliceCyan / sliceMagenta | Image slicing transitions |
+| `animate-modal-enter` | modalGlitchIn | Modal entrance |
+| `animate-backdrop-enter` | backdropFlicker | Modal backdrop |
+
+Skeleton loaders (`.skel-laser`, `.skel-bitmap`, `.skel-stripes`, `.skel-hazard`) use `scanlineSweep`, `bitmapDecode`, `stripeMove` and `hazardFlicker`.
+
+<div className="flex gap-6 p-6">
+  <div className="h-16 w-16 animate-glitch-jitter bg-brand-primary" />
+  <div className="h-16 w-16 animate-glitch-stretch bg-brand-secondary" />
+</div>
