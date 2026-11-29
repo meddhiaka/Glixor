@@ -1,0 +1,4 @@
+# Glixor is not meant to appear in search results (yet).
+# To allow indexing at launch, see "Search engines" in the README.
+User-agent: *
+Disallow: /

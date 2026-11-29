@@ -140,6 +140,21 @@ npm run preview      # http://localhost:4173/  (site)  and  http://localhost:417
 | `src/tailwind.css`, `tailwind-preset.cjs` | Keyframes, the `.cyber-fx` engine and the Tailwind preset that ships with the package |
 | `.storybook` | Storybook config, including the Glixor theme for its own interface |
 
+## Search engines
+
+The site and Storybook are **excluded from search results** until you decide otherwise. Four layers do that, so one forgotten file does not leak the site:
+
+| Layer | File |
+| :--- | :--- |
+| `<meta name="robots" content="noindex, ...">` on the homepage | `index.html` |
+| The same meta tag on Storybook (manager and story iframe) | `.storybook/manager-head.html`, `.storybook/preview-head.html` |
+| `Disallow: /` for every crawler | `public/robots.txt` |
+| `X-Robots-Tag: noindex` on every response (dev server, `vite preview`, and static hosts that read `_headers`) | `vite.config.ts`, `public/_headers` |
+
+Not every host reads `public/_headers` (Netlify and Cloudflare Pages do). On another host, add the same `X-Robots-Tag` response header in its own config.
+
+**To allow indexing at launch**, remove the meta tags from the three HTML files, replace `public/robots.txt` with `User-agent: *` and `Allow: /`, and delete the `NO_INDEX` headers in `vite.config.ts` and `public/_headers`.
+
 ## Publishing (maintainers)
 
 ```bash
