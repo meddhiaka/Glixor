@@ -5,15 +5,16 @@ import { Progress } from '../components/Progress'
 import { Radio, RadioGroup } from '../components/Radio'
 import { ACCENT, PATHS, REPO_URL, STORYBOOK_URL } from './consts'
 import { Kit } from './Kit'
-import { Container, GradientIcon, Icon, LogoPill, PillButton, Reveal, SectionTitle, TechLogo } from './ui'
+import { Npm } from './Npm'
+import { Container, Icon, LogoPill, PillButton, Reveal, SectionTitle, TechLogo } from './ui'
 
 /* ------------------------------------------------------------------ navbar */
 
 /** Same order as the page, top to bottom. */
 const LINKS = [
   ['Components', 'kit'],
-  ['Features', 'features'],
-  ['Install', 'install'],
+  ['npm', 'npm'],
+  ['Run locally', 'install'],
   ['FAQ', 'faq'],
 ] as const
 
@@ -227,40 +228,6 @@ function Hero() {
   )
 }
 
-/* ------------------------------------------------------------------ features */
-
-const FEATURES = [
-  { icon: PATHS.wand, title: 'Token-driven theming', body: 'Colors, glow and motion come from one Tailwind config — change a value once, everything follows.' },
-  { icon: PATHS.bolt, title: 'Zero runtime cost', body: 'No UI runtime beyond React. Effects are plain CSS keyframes.' },
-  { icon: PATHS.sync, title: 'Storybook native', body: 'Every component ships with live controls, stories and docs.' },
-  { icon: PATHS.chart, title: 'Accessible by default', body: 'Native inputs, focus rings, keyboard support and ARIA roles built in.' },
-  { icon: PATHS.branch, title: 'Copy-paste ready', body: 'Small typed components you can read, own and change — no black boxes.' },
-  { icon: PATHS.phone, title: 'Respects motion settings', body: 'Every glitch has an off switch, and reduced-motion users get static versions.' },
-]
-
-function Features() {
-  return (
-    <section className="py-14 md:py-20">
-      <Container>
-        <SectionTitle id="features" title="Why Glixor">
-          One design system underneath, so every new component looks like it was always there.
-        </SectionTitle>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f, i) => (
-            <Reveal key={f.title} delay={(i % 3) * 90} className="min-w-0">
-              <div className="h-full rounded-[32px] bg-[#f4f6fb] p-8">
-                <GradientIcon d={f.icon} />
-                <h3 className="mb-2 mt-6 text-xl font-semibold tracking-[-0.5px] text-black">{f.title}</h3>
-                <p className="text-base leading-7 text-[#475569]">{f.body}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </section>
-  )
-}
-
 /* ------------------------------------------------------------------ install */
 
 const MANAGERS = {
@@ -416,7 +383,7 @@ export function GlixorSite() {
       <main>
         <Hero />
         <Kit />
-        <Features />
+        <Npm />
         <Install />
         <Faq />
       </main>
