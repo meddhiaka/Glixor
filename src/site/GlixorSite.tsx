@@ -5,7 +5,7 @@ import { Progress } from '../components/Progress'
 import { Radio, RadioGroup } from '../components/Radio'
 import { ACCENT, PATHS, REPO_URL, STORYBOOK_URL } from './consts'
 import { Kit } from './Kit'
-import { Container, GradientIcon, Icon, LogoPill, PillButton, SectionTitle } from './ui'
+import { Container, GradientIcon, Icon, LogoPill, PillButton, Reveal, SectionTitle, TechLogo } from './ui'
 
 /* ------------------------------------------------------------------ navbar */
 
@@ -26,7 +26,7 @@ function useScrollSpy(ids: readonly string[]) {
       let current = ''
       for (const id of ids) {
         const el = document.getElementById(id)
-        if (el && el.getBoundingClientRect().top <= 160) current = id
+        if (el && el.getBoundingClientRect().top <= 260) current = id
       }
       setActive(current)
       setScrolled(window.scrollY > 8)
@@ -50,16 +50,16 @@ function SiteNav() {
   }, [open])
 
   const link = (id: string) =>
-    `rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff007f] ${
-      active === id ? 'bg-[#0a0b10] text-white' : 'text-[#0a0b10] hover:bg-[#e9edf5]'
+    `rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d90510] ${
+      active === id ? 'bg-[#d90510] text-white' : 'text-[#0a0b10] hover:bg-[#fdecec]'
     }`
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-200 ${scrolled ? 'bg-white/80 shadow-[0_1px_0_rgba(10,11,16,0.08)] backdrop-blur-md' : ''}`}>
       <Container className={`flex items-center justify-between gap-4 transition-all duration-200 ${scrolled ? 'py-3' : 'py-4 md:py-5'}`}>
-        <LogoPill size="md" onDark={!scrolled} />
+        <LogoPill size="md" />
 
-        <nav aria-label="Main" className="hidden items-center gap-1 rounded-full bg-white/90 p-1.5 ring-1 ring-black/5 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 rounded-full bg-white/90 p-1.5 ring-1 ring-black/5 lg:flex">
           {LINKS.map(([label, id]) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={link(id)}>
               {label}
@@ -67,11 +67,11 @@ function SiteNav() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full px-3 py-2 text-[15px] font-medium text-[#0a0b10] hover:bg-white/70">
-            <Icon d={PATHS.code} size={18} /> GitHub
+            <TechLogo name="github" height={20} decorative /> GitHub
           </a>
-          <PillButton variant="black" href={STORYBOOK_URL}>Open Storybook</PillButton>
+          <PillButton variant="primary" href={STORYBOOK_URL} icon={SB_CHIP}>Open Storybook</PillButton>
         </div>
 
         <button
@@ -80,14 +80,14 @@ function SiteNav() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0a0b10] ring-1 ring-black/5 md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0a0b10] ring-1 ring-black/5 lg:hidden"
         >
           <Icon d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} size={20} stroke={2.2} />
         </button>
       </Container>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-black/5 bg-white md:hidden">
+        <div id="mobile-menu" className="border-t border-black/5 bg-white lg:hidden">
           <Container className="py-3">
             <ul>
               {LINKS.map(([label, id]) => (
@@ -98,13 +98,13 @@ function SiteNav() {
                 </li>
               ))}
               <li>
-                <a href={STORYBOOK_URL} className="mt-2 flex items-center justify-between rounded-2xl bg-[#0a0b10] px-4 py-3.5 text-lg font-medium text-white">
-                  Open Storybook <Icon d={PATHS.arrow} size={18} stroke={2.4} />
+                <a href={STORYBOOK_URL} className="mt-2 flex items-center gap-3 rounded-2xl bg-[#d90510] px-4 py-3.5 text-lg font-medium text-white">
+                  {SB_CHIP} Open Storybook <Icon d={PATHS.arrow} size={18} stroke={2.4} className="ml-auto" />
                 </a>
               </li>
               <li>
-                <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="block rounded-2xl px-4 py-3.5 text-lg text-[#0a0b10]">
-                  GitHub
+                <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl px-4 py-3.5 text-lg text-[#0a0b10]">
+                  <TechLogo name="github" height={22} decorative /> GitHub
                 </a>
               </li>
             </ul>
@@ -119,13 +119,27 @@ function SiteNav() {
 
 const FACTS = ['14 components', '5 neon tokens', 'Light & dark', 'Apache-2.0'] as const
 
+/** The Storybook mark on a white chip — the pink icon would vanish directly on a red button. */
+const SB_CHIP = (
+  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white">
+    <TechLogo name="storybookMark" height={18} decorative />
+  </span>
+)
+
+const TOOLS = [
+  { name: 'react', label: 'React', href: 'https://react.dev', external: true, height: 42 },
+  { name: 'storybook', label: 'Storybook — Glixor component docs', href: STORYBOOK_URL, external: false, height: 36 },
+  { name: 'npm', label: 'npm', href: 'https://www.npmjs.com', external: true, height: 32 },
+  { name: 'github', label: 'Glixor on GitHub', href: REPO_URL, external: true, height: 42 },
+] as const
+
 function Dunes() {
   return (
     <svg aria-hidden="true" viewBox="0 0 1440 360" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[220px] w-full">
-      <path d="M0 140C90 90 190 120 270 200L330 360H0Z" fill="#ff9fcf" />
-      <path d="M0 220C80 170 170 190 240 250L300 360H0Z" fill="#ffc2e0" />
-      <path d="M1440 120C1330 80 1230 110 1150 190L1090 360H1440Z" fill="#7df9ff" />
-      <path d="M1440 210C1360 170 1280 190 1210 250L1150 360H1440Z" fill="#b8fcff" />
+      <path d="M0 140C90 90 190 120 270 200L330 360H0Z" fill="#f4a3a8" />
+      <path d="M0 220C80 170 170 190 240 250L300 360H0Z" fill="#f9c9cc" />
+      <path d="M1440 120C1330 80 1230 110 1150 190L1090 360H1440Z" fill="#9fcde6" />
+      <path d="M1440 210C1360 170 1280 190 1210 250L1150 360H1440Z" fill="#cfe6f3" />
     </svg>
   )
 }
@@ -140,9 +154,10 @@ function Hero() {
 
   return (
     <section id="top" className="relative overflow-hidden pb-24 pt-32 md:pb-32 md:pt-44">
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#7df9ff] via-[#c4fbff] to-[#f4f6fb]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#ffd3d6] via-[#ffe9ea] to-[#f4f6fb]" />
       <Dunes />
       <Container className="relative text-center">
+        <Reveal>
         <h1 className="mx-auto max-w-[1000px] text-[40px] font-bold leading-[1.05] tracking-[-1.2px] text-[#0a0b10] sm:text-6xl md:text-[72px] md:leading-[80px]">
           Glitch-Ready Interfaces Assembled Instantly
         </h1>
@@ -150,8 +165,8 @@ function Hero() {
           Glixor is a neo-brutalist React component kit with a built-in glitch engine — hard geometry, neon tokens, light and dark.
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <PillButton variant="black" href="#kit">Browse components</PillButton>
-          <PillButton variant="white" href={STORYBOOK_URL}>Open Storybook</PillButton>
+          <PillButton variant="primary" href="#kit">Browse components</PillButton>
+          <PillButton variant="white" href={STORYBOOK_URL} icon={<TechLogo name="storybookMark" height={22} decorative />}>Open Storybook</PillButton>
         </div>
         <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-700">
           {FACTS.map((f) => (
@@ -162,8 +177,11 @@ function Hero() {
           ))}
         </ul>
 
+        </Reveal>
+
         {/* Live components, not a screenshot */}
-        <div className="mx-auto mt-14 grid max-w-5xl gap-8 rounded-[40px] bg-white/85 p-8 text-left shadow-[0_30px_80px_rgba(10,11,16,0.12)] backdrop-blur md:grid-cols-3 md:p-10">
+        <Reveal delay={150}>
+        <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-8 rounded-[40px] bg-white/85 p-8 text-left shadow-[0_30px_80px_rgba(10,11,16,0.12)] backdrop-blur md:grid-cols-3 md:p-10">
           <div className="space-y-5">
             <p className="font-mono text-[10px] font-black uppercase tracking-widest text-slate-500">// Buttons &amp; badges</p>
             <div className="flex flex-wrap gap-3">
@@ -190,6 +208,20 @@ function Hero() {
             </RadioGroup>
           </div>
         </div>
+        </Reveal>
+
+        <Reveal delay={200}>
+          <p className="mt-14 text-sm font-medium text-slate-600">Built on tools you already use</p>
+          <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
+            {TOOLS.map((t) => (
+              <li key={t.name}>
+                <a href={t.href} {...(t.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={t.label} className="block opacity-80 transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d90510]">
+                  <TechLogo name={t.name} height={t.height} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </Container>
     </section>
   )
@@ -208,18 +240,20 @@ const FEATURES = [
 
 function Features() {
   return (
-    <section className="py-20 md:py-28">
+    <section className="py-14 md:py-20">
       <Container>
         <SectionTitle id="features" title="Why Glixor">
           One design system underneath, so every new component looks like it was always there.
         </SectionTitle>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="rounded-[32px] bg-[#f4f6fb] p-8">
-              <GradientIcon d={f.icon} />
-              <h3 className="mb-2 mt-6 text-xl font-semibold tracking-[-0.5px] text-black">{f.title}</h3>
-              <p className="text-base leading-7 text-[#475569]">{f.body}</p>
-            </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((f, i) => (
+            <Reveal key={f.title} delay={(i % 3) * 90} className="min-w-0">
+              <div className="h-full rounded-[32px] bg-[#f4f6fb] p-8">
+                <GradientIcon d={f.icon} />
+                <h3 className="mb-2 mt-6 text-xl font-semibold tracking-[-0.5px] text-black">{f.title}</h3>
+                <p className="text-base leading-7 text-[#475569]">{f.body}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </Container>
@@ -252,12 +286,12 @@ function Install() {
   }
 
   return (
-    <section className="bg-[#f4f6fb] py-20 md:py-28">
+    <section className="bg-[#f4f6fb] py-14 md:py-20">
       <Container>
         <SectionTitle id="install" title="Run it locally">
           Glixor is open source (Apache-2.0). Clone it and Storybook is your playground.
         </SectionTitle>
-        <div className="mx-auto max-w-2xl">
+        <Reveal className="mx-auto max-w-2xl">
           <div className="mb-5 flex w-fit rounded-full bg-white p-1.5 ring-1 ring-black/5" role="radiogroup" aria-label="Package manager">
             {(Object.keys(MANAGERS) as Manager[]).map((k) => (
               <button
@@ -266,17 +300,17 @@ function Install() {
                 role="radio"
                 aria-checked={pm === k}
                 onClick={() => setPm(k)}
-                className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${pm === k ? 'bg-[#0a0b10] text-white' : 'text-[#0a0b10] hover:bg-[#e9edf5]'}`}
+                className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${pm === k ? 'bg-[#d90510] text-white' : 'text-[#0a0b10] hover:bg-[#fdecec]'}`}
               >
                 {k}
               </button>
             ))}
           </div>
-          <div className="relative rounded-3xl bg-[#0a0b10] p-6 pr-24 font-mono text-sm text-slate-200">
+          <div className="relative rounded-3xl bg-white p-6 pr-24 font-mono text-sm text-slate-800 ring-1 ring-black/10">
             <pre className="overflow-x-auto">
               {lines.map((l) => (
                 <div key={l}>
-                  <span style={{ color: '#ff007f' }}>$ </span>
+                  <span style={{ color: '#d90510' }}>$ </span>
                   {l}
                 </div>
               ))}
@@ -284,18 +318,18 @@ function Install() {
             <button
               type="button"
               onClick={copy}
-              className="absolute right-4 top-4 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/20"
+              className="absolute right-4 top-4 rounded-full bg-[#f4f6fb] px-4 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-[#fdecec] hover:text-[#d90510]"
             >
               {copied ? 'Copied' : 'Copy'}
             </button>
           </div>
           <div className="mt-8 flex flex-wrap gap-4">
-            <PillButton variant="black" href={STORYBOOK_URL}>Open Storybook</PillButton>
-            <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="flex items-center rounded-full border border-[#0a0b10] px-6 py-3 text-base font-medium text-[#0a0b10] transition-colors hover:bg-[#0a0b10] hover:text-white">
-              View on GitHub
+            <PillButton variant="primary" href={STORYBOOK_URL} icon={SB_CHIP}>Open Storybook</PillButton>
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2.5 rounded-full border border-[#d90510] px-6 py-3 text-base font-medium text-[#d90510] transition-colors hover:bg-[#d90510] hover:text-white">
+              <TechLogo name="github" height={20} decorative className="transition group-hover:invert" /> View on GitHub
             </a>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   )
@@ -313,14 +347,15 @@ const FAQ = [
 function Faq() {
   const [open, setOpen] = useState(0)
   return (
-    <section className="py-20 md:py-28">
+    <section className="py-14 md:py-20">
       <Container>
         <SectionTitle id="faq" title="Questions" />
         <div className="mx-auto max-w-3xl space-y-3">
           {FAQ.map(([q, a], i) => {
             const isOpen = open === i
             return (
-              <div key={q} className="rounded-[28px] bg-[#f4f6fb] px-6 py-5">
+              <Reveal key={q} delay={i * 70}>
+              <div className="rounded-[28px] bg-[#f4f6fb] px-6 py-5">
                 <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center justify-between gap-4 text-left text-lg font-medium text-black">
                   {q}
                   <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${isOpen ? 'text-white' : 'text-black'}`} style={isOpen ? { background: ACCENT } : undefined}>
@@ -329,6 +364,7 @@ function Faq() {
                 </button>
                 {isOpen && <p className="mt-3 max-w-2xl text-base leading-7 text-[#475569]">{a}</p>}
               </div>
+              </Reveal>
             )
           })}
         </div>
@@ -340,14 +376,14 @@ function Faq() {
 /* ------------------------------------------------------------------ footer */
 
 function Footer() {
-  const l = 'block py-1.5 text-sm text-slate-400 transition-colors hover:text-white'
+  const l = 'block py-1.5 text-sm text-[#475569] transition-colors hover:text-[#d90510]'
   return (
-    <footer className="bg-[#0a0b10] text-white">
+    <footer className="border-t border-black/5 bg-[#f4f6fb] text-[#0a0b10]">
       <Container className="py-14">
         <div className="flex flex-col justify-between gap-10 md:flex-row">
           <div className="max-w-xs">
             <LogoPill size="sm" />
-            <p className="mt-4 text-sm leading-6 text-slate-400">A neo-brutalist, glitch-driven React component library.</p>
+            <p className="mt-4 text-sm leading-6 text-[#475569]">A neo-brutalist, glitch-driven React component library.</p>
           </div>
           <div className="flex gap-16">
             <div>
@@ -359,11 +395,13 @@ function Footer() {
             <div>
               <p className="mb-2 text-sm font-semibold">Project</p>
               <a className={l} href={STORYBOOK_URL}>Storybook</a>
-              <a className={l} href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a className={`${l} flex items-center gap-2`} href={REPO_URL} target="_blank" rel="noopener noreferrer">
+                <TechLogo name="github" height={16} decorative /> GitHub
+              </a>
             </div>
           </div>
         </div>
-        <p className="mt-12 border-t border-white/10 pt-6 text-sm text-slate-500">© 2026 Glixor · Apache-2.0 · Built by Dhia Kassab</p>
+        <p className="mt-12 border-t border-black/10 pt-6 text-sm text-[#64748b]">© 2026 Glixor · Apache-2.0 · Built by Dhia Kassab</p>
       </Container>
     </footer>
   )
@@ -373,7 +411,7 @@ function Footer() {
 
 export function GlixorSite() {
   return (
-    <div className="min-h-screen bg-white font-sans text-black antialiased">
+    <div className="min-h-screen overflow-x-clip bg-white font-sans text-black antialiased">
       <SiteNav />
       <main>
         <Hero />
