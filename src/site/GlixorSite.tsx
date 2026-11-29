@@ -3,7 +3,7 @@ import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { Progress } from '../components/Progress'
 import { Radio, RadioGroup } from '../components/Radio'
-import { ACCENT, CONTACT_EMAIL, CREATOR_HANDLE, CREATOR_URL, PATHS, REPO_URL, STORYBOOK_URL } from './consts'
+import { ACCENT, CONTACT_EMAIL, CREATOR_HANDLE, CREATOR_URL, NEW_TAB, PATHS, REPO_URL, STORYBOOK_URL } from './consts'
 import { Kit } from './Kit'
 import { Npm } from './Npm'
 import { Container, Icon, LogoPill, PillButton, Reveal, SectionTitle, TechLogo } from './ui'
@@ -107,7 +107,7 @@ function SiteNav() {
                 </li>
               ))}
               <li>
-                <a href={STORYBOOK_URL} className="mt-2 flex items-center gap-3 rounded-2xl bg-[#d90510] px-4 py-3.5 text-lg font-medium text-white">
+                <a href={STORYBOOK_URL} {...NEW_TAB} className="mt-2 flex items-center gap-3 rounded-2xl bg-[#d90510] px-4 py-3.5 text-lg font-medium text-white">
                   {SB_CHIP} Open Storybook <Icon d={PATHS.arrow} size={18} stroke={2.4} className="ml-auto" />
                 </a>
               </li>
@@ -134,10 +134,10 @@ const SB_CHIP = (
 )
 
 const TOOLS = [
-  { name: 'react', label: 'React', href: 'https://react.dev', external: true, height: 42 },
-  { name: 'storybook', label: 'Storybook: Glixor component docs', href: STORYBOOK_URL, external: false, height: 36 },
-  { name: 'npm', label: 'npm', href: 'https://www.npmjs.com', external: true, height: 32 },
-  { name: 'github', label: 'Glixor on GitHub', href: REPO_URL, external: true, height: 42 },
+  { name: 'react', label: 'React', href: 'https://react.dev', height: 42 },
+  { name: 'storybook', label: 'Storybook: Glixor component docs', href: STORYBOOK_URL, height: 36 },
+  { name: 'npm', label: 'npm', href: 'https://www.npmjs.com', height: 32 },
+  { name: 'github', label: 'Glixor on GitHub', href: REPO_URL, height: 42 },
 ] as const
 
 function Dunes() {
@@ -214,7 +214,7 @@ function Hero() {
           <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
             {TOOLS.map((t) => (
               <li key={t.name}>
-                <a href={t.href} {...(t.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={t.label} className="block opacity-80 transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d90510]">
+                <a href={t.href} {...NEW_TAB} aria-label={t.label} className="block opacity-80 transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d90510]">
                   <TechLogo name={t.name} height={t.height} />
                 </a>
               </li>
@@ -367,7 +367,7 @@ function Footer() {
             </div>
             <div>
               <p className="mb-2 text-sm font-semibold">Project</p>
-              <a className={l} href={STORYBOOK_URL}>Storybook</a>
+              <a className={l} href={STORYBOOK_URL} {...NEW_TAB}>Storybook</a>
               <a className={`${l} flex items-center gap-2`} href={REPO_URL} target="_blank" rel="noopener noreferrer">
                 <TechLogo name="github" height={16} decorative /> GitHub
               </a>

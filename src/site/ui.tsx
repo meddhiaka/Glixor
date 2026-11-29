@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { ACCENT, LOGOS, PATHS } from './consts'
+import { ACCENT, LOGOS, NEW_TAB, PATHS } from './consts'
 
 
 /* ------------------------------------------------------------------ icons */
@@ -58,7 +58,8 @@ export function PillButton({
     )
   const cls = `${base} ${tone} ${className}`
   return href ? (
-    <a href={href} className={cls}>
+    // In-page anchors (#kit) keep scrolling; every other link opens in a new tab.
+    <a href={href} {...(href.startsWith('#') ? {} : NEW_TAB)} className={cls}>
       {icon}
       {children}
       {arrow}

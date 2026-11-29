@@ -15,7 +15,7 @@ import { Slider } from '../components/Slider'
 import { Table } from '../components/Table'
 import type { TableColumn } from '../components/Table'
 import { Tooltip } from '../components/Tooltip'
-import { ACCENT, PATHS, STORYBOOK_URL, storyCanvas, storyDocs } from './consts'
+import { ACCENT, NEW_TAB, PATHS, STORYBOOK_URL, storyCanvas, storyDocs } from './consts'
 import { Container, Icon, Reveal, SectionTitle, TechLogo } from './ui'
 
 /* ------------------------------------------------------------------ card shell */
@@ -48,12 +48,14 @@ function KitCard({ name, role, slug, story, wide = false, index = 0, inert, chil
         <div className="flex items-center gap-2">
           <a
             href={storyCanvas(story)}
+            {...NEW_TAB}
             className="rounded-full border border-[#0a0b10]/15 px-4 py-2.5 text-sm font-medium text-black transition-colors hover:border-[#d90510] hover:text-[#d90510] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d90510]"
           >
             Playground
           </a>
           <a
             href={storyDocs(slug)}
+            {...NEW_TAB}
             className="group flex items-center gap-3 rounded-full bg-[#d90510] py-1 pl-4 pr-1 text-sm font-medium text-white transition-transform hover:scale-[1.03] hover:bg-[#b00410] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d90510]"
           >
             Docs
@@ -290,7 +292,7 @@ export function Kit() {
         </SectionTitle>
         <div className="-mt-6 mb-12 flex items-center justify-center gap-3 text-sm text-[#475569] md:-mt-10">
           Documented with
-          <a href={STORYBOOK_URL} aria-label="Storybook" className="transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d90510]">
+          <a href={STORYBOOK_URL} {...NEW_TAB} aria-label="Storybook" className="transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d90510]">
             <TechLogo name="storybook" height={22} />
           </a>
         </div>
