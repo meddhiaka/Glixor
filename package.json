@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o dist/ui",
+    "capture:previews": "node scripts/capture-previews.mjs",
     "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/build-css.mjs",
     "prepublishOnly": "npm run lint && npm run build:lib",
     "deploy": "npm run build && wrangler deploy",
