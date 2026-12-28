@@ -91,22 +91,24 @@ Every component is desktop first and works down to a 320px phone. Storybook has 
 
 ## Components
 
+Every preview below is an animated GIF captured from Storybook; click one to open its MP4 video. The full clips live in [`docs/previews`](docs/previews).
+
 | Component | Highlights | Status | Preview |
 | :--- | :--- | :---: | :---: |
-| Button | Variants, sizes, chamfer cuts, loading/disabled states, icons | ✅ | 🎥 _coming soon_ |
-| Badge | Status pills, outline, solid, and micro-tag styles | ✅ | 🎥 _coming soon_ |
-| Input | Style variants, sizing, validation, search adornment, segmented groups | ✅ | 🎥 _coming soon_ |
-| Card | Surface hierarchy, media/title/footer sub-components | ✅ | 🎥 _coming soon_ |
-| Modal | Glitch-intro sequence, focus trap, alert tone | ✅ | 🎥 _coming soon_ |
-| Pagination | Numbered pager, stepper, jump-to-page, load-more | ✅ | 🎥 _coming soon_ |
-| Skeletons | Four animated loading placeholders | ✅ | 🎥 _coming soon_ |
-| Sliders | Media carousel with slicing transitions and a hazard override skin | ✅ | 🎥 _coming soon_ |
-| Radio | Dot and card looks, glitch on selection, native keyboard support | ✅ | 🎥 _coming soon_ |
-| Tooltip | Glitch-in popover with shortcut chip, four sides, alert tone | ✅ | 🎥 _coming soon_ |
-| Progress | Bar and segmented fills, glitching head, indeterminate mode | ✅ | 🎥 _coming soon_ |
-| Sidebar | Glitch-in panel, sections, overlay mode | ✅ | 🎥 _coming soon_ |
-| Navbar | Glitch-in bar with full-width mega-menu panels and a collapsing mobile menu | ✅ | 🎥 _coming soon_ |
-| Table | Search, sort, selection, paging and expandable rows | ✅ | 🎥 _coming soon_ |
+| Button | Variants, sizes, chamfer cuts, loading/disabled states, icons | ✅ | <a href="docs/previews/button.mp4?raw=1"><img src="docs/previews/button.gif" alt="Button preview" width="240"></a> |
+| Badge | Status pills, outline, solid, and micro-tag styles | ✅ | <a href="docs/previews/badge.mp4?raw=1"><img src="docs/previews/badge.gif" alt="Badge preview" width="240"></a> |
+| Input | Style variants, sizing, validation, search adornment, segmented groups | ✅ | <a href="docs/previews/input.mp4?raw=1"><img src="docs/previews/input.gif" alt="Input preview" width="240"></a> |
+| Card | Surface hierarchy, media/title/footer sub-components | ✅ | <a href="docs/previews/card.mp4?raw=1"><img src="docs/previews/card.gif" alt="Card preview" width="240"></a> |
+| Modal | Glitch-intro sequence, focus trap, alert tone | ✅ | <a href="docs/previews/modal.mp4?raw=1"><img src="docs/previews/modal.gif" alt="Modal preview" width="240"></a> |
+| Pagination | Numbered pager, stepper, jump-to-page, load-more | ✅ | <a href="docs/previews/pagination.mp4?raw=1"><img src="docs/previews/pagination.gif" alt="Pagination preview" width="240"></a> |
+| Skeletons | Four animated loading placeholders | ✅ | <a href="docs/previews/skeleton.mp4?raw=1"><img src="docs/previews/skeleton.gif" alt="Skeletons preview" width="240"></a> |
+| Sliders | Media carousel with slicing transitions and a hazard override skin | ✅ | <a href="docs/previews/slider.mp4?raw=1"><img src="docs/previews/slider.gif" alt="Sliders preview" width="240"></a> |
+| Radio | Dot and card looks, glitch on selection, native keyboard support | ✅ | <a href="docs/previews/radio.mp4?raw=1"><img src="docs/previews/radio.gif" alt="Radio preview" width="240"></a> |
+| Tooltip | Glitch-in popover with shortcut chip, four sides, alert tone | ✅ | <a href="docs/previews/tooltip.mp4?raw=1"><img src="docs/previews/tooltip.gif" alt="Tooltip preview" width="240"></a> |
+| Progress | Bar and segmented fills, glitching head, indeterminate mode | ✅ | <a href="docs/previews/progress.mp4?raw=1"><img src="docs/previews/progress.gif" alt="Progress preview" width="240"></a> |
+| Sidebar | Glitch-in panel, sections, overlay mode | ✅ | <a href="docs/previews/sidebar.mp4?raw=1"><img src="docs/previews/sidebar.gif" alt="Sidebar preview" width="240"></a> |
+| Navbar | Glitch-in bar with full-width mega-menu panels and a collapsing mobile menu | ✅ | <a href="docs/previews/navbar.mp4?raw=1"><img src="docs/previews/navbar.gif" alt="Navbar preview" width="240"></a> |
+| Table | Search, sort, selection, paging and expandable rows | ✅ | <a href="docs/previews/table.mp4?raw=1"><img src="docs/previews/table.gif" alt="Table preview" width="240"></a> |
 | Form controls | Textarea, dropdown, checkbox, switch | 🚧 | — |
 
 ## Roadmap
@@ -150,7 +152,8 @@ npm run preview      # http://localhost:4173/  (site)  and  http://localhost:417
 | `.storybook` | Storybook config, including the Glixor theme for its own interface |
 | `public` | Static files served as they are: logos, favicon, `404.html`, `robots.txt` and `_headers` |
 | `wrangler.jsonc` | Cloudflare Workers settings (see [Deploying](#deploying-to-cloudflare-workers)) |
-| `vite.lib.config.ts`, `tsconfig.lib.json`, `scripts` | The npm package build: bundles, type declarations and `styles.css` |
+| `vite.lib.config.ts`, `tsconfig.lib.json`, `scripts` | The npm package build, plus `capture-previews.mjs` for the README previews |
+| `docs/previews` | Animated GIF previews and MP4 clips of every component, captured from Storybook with Playwright |
 | `docs-support` | The design references the components were built from: an HTML mockup per component family, `foundations.md` and the Storybook setup notes |
 
 ## Search engines
@@ -223,6 +226,7 @@ Bump `version` in `package.json` for every release. npm never allows re-publishi
 | `npm run build` | Type-check, then build the site (`dist/`) and Storybook (`dist/ui`) |
 | `npm run preview` | Serve the production build locally |
 | `npm run build-storybook` | Build only the static Storybook (into `dist/ui`) |
+| `npm run capture:previews` | Re-capture the component preview GIFs and MP4s from the deployed Storybook (needs Playwright Chromium and ffmpeg) |
 | `npm run build:lib` | Build the npm package into `dist-lib/` |
 | `npm run lint` | Lint with oxlint |
 | `npm run deploy` | Build, then deploy `dist/` to Cloudflare Workers |
